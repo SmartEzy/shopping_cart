@@ -115,6 +115,14 @@
       white-space: nowrap;
     }
 
+    /* Budget Controls Container */
+    .budget-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
     /* Compact Budget Capsule */
     .budget-pill {
       display: flex;
@@ -123,7 +131,7 @@
       gap: 4px;
       min-height: 36px;
       min-width: 96px;
-      max-width: 230px;
+      max-width: 210px;
       padding: 6px 12px;
       border-radius: 999px;
       border: 1px solid var(--border-input);
@@ -136,6 +144,34 @@
 
     .budget-pill:active {
       background-color: var(--neutral-bg);
+    }
+
+    .budget-clear-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border-input);
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 16px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+      transition: background-color 0.14s, color 0.14s, border-color 0.14s;
+    }
+
+    .budget-clear-btn:active {
+      background-color: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .budget-clear-btn.hidden {
+      display: none;
     }
 
     .budget-pill-top {
@@ -317,20 +353,11 @@
 
     .qty-select-wrap {
       position: relative;
-      width: 24px;
+      width: 20px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-
-    .qty-select-caret {
-      width: 12px;
-      height: 12px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
     }
 
     .qty-select {
@@ -722,6 +749,8 @@
     .row-stepper {
       display: inline-flex;
       align-items: center;
+      justify-content: space-between;
+      width: 76px;
       background-color: var(--bg-page);
       border: 1px solid var(--border-divider);
       border-radius: 999px;
@@ -773,7 +802,8 @@
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
       text-align: right;
-      min-width: 46px;
+      width: 66px;
+      min-width: 66px;
       flex-shrink: 0;
       cursor: pointer;
     }
@@ -1074,6 +1104,10 @@
       .footer-total-val {
         font-size: 18px;
       }
+      .item-subtotal {
+        width: 60px;
+        min-width: 60px;
+      }
     }
   </style>
 </head>
@@ -1082,15 +1116,18 @@
   <header class="app-header">
     <div class="app-header-inner">
       <h1 class="brand-title">購物車</h1>
-      <button type="button" id="budgetPillBtn" class="budget-pill" aria-label="設定採買預算">
-        <div class="budget-pill-top">
-          <span id="budgetLabelText" class="budget-pill-label">設定預算</span>
-          <span id="budgetStatusText" class="budget-pill-status"></span>
-        </div>
-        <div id="budgetTrack" class="budget-track hidden">
-          <div id="budgetFill" class="budget-fill"></div>
-        </div>
-      </button>
+      <div class="budget-controls">
+        <button type="button" id="budgetPillBtn" class="budget-pill" aria-label="設定採買預算">
+          <div class="budget-pill-top">
+            <span id="budgetLabelText" class="budget-pill-label">設定預算</span>
+            <span id="budgetStatusText" class="budget-pill-status"></span>
+          </div>
+          <div id="budgetTrack" class="budget-track hidden">
+            <div id="budgetFill" class="budget-fill"></div>
+          </div>
+        </button>
+        <button type="button" id="budgetClearBtn" class="budget-clear-btn hidden" aria-label="清除預算" title="清除預算">×</button>
+      </div>
     </div>
   </header>
 
@@ -1125,7 +1162,7 @@
             aria-label="單價"
           >
 
-          <!-- Compound Quantity Control: Input + 1-20 SVG Select + Left/Right SVG Arrows -->
+          <!-- Compound Quantity Control: Input + Invisible 1-20 Select + Left/Right SVG Arrows -->
           <div class="qty-control">
             <input
               type="text"
@@ -1139,11 +1176,6 @@
               aria-label="數量"
             >
             <div class="qty-select-wrap" title="快速選擇數量">
-              <span class="qty-select-caret" aria-hidden="true">
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                  <path d="M2 3.75L6 8.25L10 3.75H2Z" fill="#6B6965"/>
-                </svg>
-              </span>
               <select id="itemQtySelect" class="qty-select" aria-label="快速選擇數量">
                 <option value="1" selected>1</option>
               </select>
@@ -1348,6 +1380,7 @@
          ========================================= */
       const el = {
         budgetPillBtn: document.getElementById('budgetPillBtn'),
+        budgetClearBtn: document.getElementById('budgetClearBtn'),
         budgetLabelText: document.getElementById('budgetLabelText'),
         budgetStatusText: document.getElementById('budgetStatusText'),
         budgetTrack: document.getElementById('budgetTrack'),
@@ -1798,6 +1831,7 @@
           const rawRatio = (netTotal / state.budget) * 100;
           const pct = Math.round(rawRatio);
 
+          el.budgetClearBtn.classList.remove('hidden');
           el.budgetTrack.classList.remove('hidden');
           el.budgetLabelText.textContent = `$${formatIntMoney(netTotal)} / $${formatPriceDisplay(state.budget)}`;
           el.budgetFill.style.width = `${Math.min(rawRatio, 100)}%`;
@@ -1814,6 +1848,7 @@
             el.budgetStatusText.textContent = `${pct}%`;
           }
         } else {
+          el.budgetClearBtn.classList.add('hidden');
           el.budgetTrack.classList.add('hidden');
           el.budgetLabelText.textContent = '設定預算';
           el.budgetStatusText.textContent = '';
@@ -2133,8 +2168,14 @@
           renderSummaryAndBudget();
         });
 
-        // Budget Modal
+        // Budget Modal & One-Click Clear Button
         el.budgetPillBtn.addEventListener('click', openBudgetModal);
+        el.budgetClearBtn.addEventListener('click', () => {
+          state.budget = 0;
+          saveState();
+          renderSummaryAndBudget();
+          showToast('已清除預算');
+        });
         el.budgetCancelBtn.addEventListener('click', closeBudgetModal);
         el.budgetModal.addEventListener('click', (e) => {
           if (e.target === el.budgetModal) closeBudgetModal();
