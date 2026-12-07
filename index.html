@@ -12,75 +12,61 @@
   <meta name="apple-mobile-web-app-title" content="購物車">
   <meta name="theme-color" content="#F7F5F2">
 
-  <!-- Home Screen & Browser Icons -->
   <link rel="apple-touch-icon" href="logo.png">
   <link rel="icon" type="image/png" href="logo.png">
 
   <style>
     /* =========================================
-       Light Morandi Color Tokens (淡色系莫蘭迪)
+       Light Morandi Color Tokens
        ========================================= */
     :root {
       --bg-page: #F7F5F2;
       --bg-card: #FFFFFF;
       --border-input: #E3DFD7;
       --border-divider: #EAE6DF;
-      --border-focus: #8FA5B8;
+      --border-focus: #6F8496;
 
-      /* Primary Misty Blue (Checkboxes, Active Sort) */
-      --primary-bg: #C8D6E2;
-      --primary-bg-active: #B7C8D7;
-      --primary-text: #3A4856;
-      --primary-border: #9EB3C4;
-
-      /* Add Button (Soft Light Warm Taupe) */
+      /* Warm Grey-Brown */
+      --bar-dark-bg: #5C5954;
+      --bar-dark-border: #4D4A45;
       --add-bg: #DDD6CC;
       --add-bg-active: #CFC7BB;
       --add-text: #4A4640;
 
-      /* Edit Mode Sage Green */
-      --edit-bg: #CFE0D5;
-      --edit-bg-active: #BED4C6;
-      --edit-text: #374B3F;
+      /* Misty Blue */
+      --blue-light-bg: #E8EFF5;
+      --blue-light-border: #CFDCE7;
+      --blue-accent: #6F8496;
+      --blue-accent-active: #5D7182;
+      --blue-text: #4A5E70;
+      --blue-highlight-bg: #F2F6FA;
 
-      /* Delete Checked Pill (Very Light Misty Blue -> Deep Misty Blue Confirm) */
-      --checked-del-bg: #E8EFF5;
-      --checked-del-bg-active: #DCE6F0;
-      --checked-del-border: #CFDCE7;
-      --checked-del-text: #4A5E70;
-      --checked-confirm-bg: #6F8496;
-      --checked-confirm-bg-active: #5E7283;
+      /* Dusty Rose */
+      --rose-light-bg: #F5E3E3;
+      --rose-light-border: #E6CECE;
+      --rose-dashed: #C48F8F;
+      --rose-confirm: #B57A7A;
+      --rose-confirm-active: #9F6767;
+      --rose-text: #8F5A5A;
+      --rose-highlight-bg: #FAF2F2;
+      --over-budget-text: #B85D5D;
 
-      /* Delete All / Over-Budget Dusty Rose */
-      --danger-bg: #F0DFDF;
-      --danger-bg-active: #E6CECE;
-      --danger-accent: #C48F8F;
-      --danger-text: #7E4F4F;
-      --danger-border: #DFC4C4;
-      --danger-confirm-bg: #B57A7A;
-      --danger-confirm-bg-active: #A16868;
+      /* Sage Green (Edit Mode) */
+      --sage-bg: #DCE8DF;
+      --sage-bg-active: #CBE0D0;
+      --sage-text: #5A7A62;
 
-      /* Warning (>= 80% Budget) */
-      --warning-accent: #CEB389;
-
-      /* Dark Warm-Taupe Control Bar */
-      --bar-dark-bg: #5C5954;
-      --bar-dark-border: #4E4B47;
-
-      /* Neutrals & Typography */
+      /* Neutrals */
       --neutral-bg: #EAE6DF;
-      --neutral-bg-active: #DFDAD1;
-      --text-primary: #4A4A48;
-      --text-secondary: #8E8B86;
-      --icon-muted: #6B6965;
+      --neutral-bg-active: #DDD8CF;
+      --text-primary: #4A4640;
+      --text-secondary: #8A857E;
+      --icon-muted: #9E9992;
 
       --radius-md: 12px;
-      --control-h: 48px;
+      --control-h: 44px;
     }
 
-    /* =========================================
-       Base Reset & Page Layout
-       ========================================= */
     *, *::before, *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -91,7 +77,7 @@
       padding: 0;
       background-color: var(--bg-page);
       color: var(--text-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
       font-size: 15px;
       line-height: 1.4;
       -webkit-font-smoothing: antialiased;
@@ -100,28 +86,32 @@
 
     body {
       min-height: 100vh;
-      padding-bottom: calc(24px + env(safe-area-inset-bottom));
+      padding-bottom: calc(28px + env(safe-area-inset-bottom));
+    }
+
+    .hidden {
+      display: none !important;
     }
 
     /* =========================================
-       Fixed Top Two-Row Dashboard (Solid, No Blur)
+       1. Fixed Top Dashboard
        ========================================= */
-    .sticky-top {
+    .fixed-dashboard {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      z-index: 50;
+      z-index: 100;
       background-color: var(--bg-page);
     }
 
-    /* Row 1: Light Morandi Header (Logo + 購物車 | Selected Count + Grand Total) */
-    .app-header {
+    /* Row 1: Light Morandi Header */
+    .header-row {
       background-color: var(--bg-page);
       padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
     }
 
-    .app-header-inner {
+    .header-inner {
       max-width: 560px;
       margin: 0 auto;
       min-height: 32px;
@@ -131,12 +121,12 @@
       gap: 10px;
     }
 
-    .brand-title {
-      margin: 0;
+    .brand {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 20px;
+      margin: 0;
+      font-size: 19px;
       font-weight: 700;
       color: var(--text-primary);
       letter-spacing: 0.02em;
@@ -144,12 +134,23 @@
       flex-shrink: 0;
     }
 
-    .brand-logo {
+    .brand-logo-wrap {
       width: 26px;
       height: 26px;
-      border-radius: 6px;
-      object-fit: cover;
+      border-radius: 7px;
+      background-color: var(--add-bg);
+      color: var(--add-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
       flex-shrink: 0;
+    }
+
+    .brand-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       display: block;
     }
 
@@ -158,13 +159,9 @@
       align-items: baseline;
       justify-content: flex-end;
       gap: 10px;
+      margin-right: 10px;
       min-width: 0;
-      margin-right: 12px;
       white-space: nowrap;
-    }
-
-    .header-summary.hidden {
-      display: none;
     }
 
     .header-count {
@@ -172,23 +169,21 @@
       font-weight: 600;
       color: var(--text-secondary);
       font-variant-numeric: tabular-nums;
-      white-space: nowrap;
     }
 
     .header-total {
       font-size: 20px;
       font-weight: 800;
-      color: var(--primary-text);
+      color: var(--blue-text);
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.02em;
-      white-space: nowrap;
     }
 
     .header-total.over-budget {
-      color: var(--danger-text);
+      color: var(--over-budget-text);
     }
 
-    /* Row 2: Full-Width Dark Warm-Taupe Bar (折抵金額 | 設定預算) */
+    /* Row 2: Full-Width Dark Warm-Grey Control Bar */
     .control-bar {
       width: 100%;
       background-color: var(--bar-dark-bg);
@@ -207,127 +202,60 @@
       gap: 8px;
     }
 
-    /* Shared Symmetric Capsule Controls (Left: Discount, Right: Budget) */
-    .bar-control-group {
-      display: flex;
+    .bar-group {
+      display: inline-flex;
       align-items: center;
       gap: 6px;
       min-width: 0;
     }
 
-    .bar-control-group.right {
+    .bar-group.right {
       justify-content: flex-end;
     }
 
-    .bar-control-group.hidden {
-      display: none;
-    }
-
     .bar-capsule {
-      display: flex;
-      flex-direction: column;
+      display: inline-flex;
+      align-items: center;
       justify-content: center;
-      gap: 3px;
       min-height: 36px;
       min-width: 96px;
-      max-width: 215px;
-      padding: 4px 12px;
+      padding: 0 13px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.25);
       background-color: var(--bg-card);
       color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
       font-family: inherit;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
       cursor: pointer;
-      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+      transition: background-color 0.14s, border-color 0.14s, color 0.14s;
     }
 
     .bar-capsule:active {
       background-color: var(--neutral-bg);
     }
 
-    .bar-capsule.is-empty {
-      align-items: center;
+    .bar-capsule.discount-active {
+      background-color: var(--rose-light-bg);
+      border-color: var(--rose-light-border);
+      color: var(--text-primary);
     }
 
-    .bar-capsule.is-discount-active {
-      background-color: #F5E3E3;
-      border-color: var(--danger-border);
-      color: var(--danger-text);
-    }
-
-    .bar-capsule-top {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12.5px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-      line-height: 1.15;
-    }
-
-    .bar-capsule.is-empty .bar-capsule-top,
-    .bar-capsule.is-discount-active .bar-capsule-top {
-      justify-content: center;
-      gap: 0;
-    }
-
-    .bar-capsule-label {
-      color: inherit;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .budget-pill-status {
-      font-size: 11.5px;
+    .bar-capsule.budget-active {
+      background-color: #FFFFFF;
+      border-color: #FFFFFF;
+      color: var(--text-primary);
       font-weight: 700;
-      color: var(--text-secondary);
-    }
-
-    .budget-pill-status.over {
-      color: var(--danger-text);
-    }
-
-    .budget-pill-status.hidden {
-      display: none;
-    }
-
-    .budget-track {
-      width: 100%;
-      height: 4px;
-      border-radius: 999px;
-      background-color: var(--border-divider);
-      overflow: hidden;
-    }
-
-    .budget-track.hidden {
-      display: none;
-    }
-
-    .budget-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background-color: var(--primary-border);
-      transition: width 0.25s ease, background-color 0.2s ease;
-    }
-
-    .budget-fill.warning {
-      background-color: var(--warning-accent);
-    }
-
-    .budget-fill.over {
-      background-color: var(--danger-accent);
     }
 
     .bar-clear-btn {
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background-color: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background-color: rgba(255, 255, 255, 0.94);
       color: var(--text-secondary);
       font-size: 16px;
       line-height: 1;
@@ -337,21 +265,38 @@
       cursor: pointer;
       padding: 0;
       flex-shrink: 0;
-      transition: background-color 0.14s, color 0.14s, border-color 0.14s;
+      transition: background-color 0.14s, color 0.14s;
     }
 
     .bar-clear-btn:active {
-      background-color: var(--danger-bg);
-      border-color: var(--danger-border);
-      color: var(--danger-text);
+      background-color: var(--rose-light-bg);
+      color: var(--rose-text);
     }
 
-    .bar-clear-btn.hidden {
-      display: none;
+    /* Left In-Place Discount Numeric Input (No Quick Capsules) */
+    .discount-inline-input {
+      width: 112px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--rose-dashed);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      outline: none;
     }
 
-    /* Inline Editors inside Row 2 (Discount & Budget) */
-    .bar-inline-editor {
+    .discount-inline-input::placeholder {
+      color: #B4AFA8;
+      font-weight: 500;
+    }
+
+    /* Budget Inline Editor (4 Quick Capsules Left + Custom Input Right) */
+    .budget-inline-editor {
       width: 100%;
       display: flex;
       align-items: center;
@@ -359,22 +304,18 @@
       gap: 6px;
     }
 
-    .bar-inline-editor.hidden {
-      display: none;
-    }
-
-    .bar-preset-group {
+    .budget-presets {
       display: inline-flex;
       align-items: center;
       gap: 5px;
       flex-shrink: 0;
     }
 
-    .bar-preset-pill {
+    .preset-pill {
       height: 32px;
       padding: 0 10px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       background-color: rgba(255, 255, 255, 0.94);
       color: var(--text-primary);
       font-size: 12.5px;
@@ -386,30 +327,24 @@
       transition: background-color 0.14s, border-color 0.14s, color 0.14s;
     }
 
-    .bar-preset-pill:active {
+    .preset-pill:active {
       background-color: var(--neutral-bg);
     }
 
-    .bar-preset-pill.active {
-      background-color: var(--primary-bg);
-      border-color: var(--primary-border);
-      color: var(--primary-text);
+    .preset-pill.active {
+      background-color: var(--blue-light-bg);
+      border-color: var(--blue-accent);
+      color: var(--blue-text);
     }
 
-    .bar-preset-pill.active-discount {
-      background-color: #F5E3E3;
-      border-color: var(--danger-border);
-      color: var(--danger-text);
-    }
-
-    .bar-inline-input {
+    .budget-inline-input {
       flex: 1;
       min-width: 68px;
       max-width: 112px;
       height: 32px;
-      padding: 0 11px;
+      padding: 0 10px;
       border-radius: 999px;
-      border: 1.5px solid var(--border-focus);
+      border: 1.5px solid var(--blue-accent);
       background-color: var(--bg-card);
       color: var(--text-primary);
       font-size: 14px;
@@ -420,40 +355,39 @@
       outline: none;
     }
 
-    .bar-inline-input::placeholder {
+    .budget-inline-input::placeholder {
       color: #B4AFA8;
       font-weight: 500;
     }
 
     /* =========================================
-       Main Content Container (560px Centered)
+       Main Content Container
        ========================================= */
     .app-container {
       max-width: 560px;
       margin: 0 auto;
-      padding: 114px 14px 16px;
+      padding: 112px 14px 16px;
     }
 
     /* =========================================
-       Frameless Compact 2-Row Input Area (3 Equal Columns)
+       2. Compact 2-Row, 3-Column Input Card
        ========================================= */
-    .input-area {
+    .input-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-input);
+      border-radius: 14px;
+      padding: 10px;
       margin-bottom: 12px;
     }
 
-    .form-grid-row {
+    .form-row {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
     }
 
-    .form-grid-row + .form-grid-row {
+    .form-row + .form-row {
       margin-top: 8px;
-    }
-
-    .name-field-wrap {
-      position: relative;
-      min-width: 0;
     }
 
     .field-input,
@@ -461,31 +395,32 @@
       width: 100%;
       min-width: 0;
       height: var(--control-h);
-      padding: 0 11px;
+      padding: 0 10px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-input);
-      background-color: var(--bg-card);
+      background-color: var(--bg-page);
       color: var(--text-primary);
-      font-size: 15px;
+      font-size: 14.5px;
       font-family: inherit;
       outline: none;
-      transition: border-color 0.15s;
+      transition: border-color 0.14s, background-color 0.14s;
     }
 
     .field-input::placeholder {
-      color: #B4AFA8;
+      color: #ACA7A0;
     }
 
     .field-input:focus,
     .field-select:focus {
       border-color: var(--border-focus);
+      background-color: var(--bg-card);
     }
 
-    .field-numeric {
+    .numeric {
       font-variant-numeric: tabular-nums;
     }
 
-    /* Styled Discount Select with Crisp 12x12 SVG Caret */
+    /* Styled Discount Select */
     .select-wrap {
       position: relative;
       min-width: 0;
@@ -495,25 +430,23 @@
     .field-select {
       appearance: none;
       -webkit-appearance: none;
-      padding-right: 30px;
+      padding-right: 26px;
       cursor: pointer;
     }
 
-    .select-caret-icon {
+    .select-caret {
       position: absolute;
-      right: 10px;
+      right: 8px;
       top: 50%;
       transform: translateY(-50%);
-      width: 12px;
-      height: 12px;
+      pointer-events: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      pointer-events: none;
     }
 
-    /* Compound Quantity Control (Fits strictly inside 1/3 column) */
-    .qty-control {
+    /* Quantity Control with Inline SVG Steppers + Overlay 1-20 Select */
+    .qty-box {
       display: flex;
       align-items: stretch;
       width: 100%;
@@ -521,42 +454,55 @@
       height: var(--control-h);
       border-radius: var(--radius-md);
       border: 1px solid var(--border-input);
-      background-color: var(--bg-card);
+      background-color: var(--bg-page);
       overflow: hidden;
-      transition: border-color 0.15s;
     }
 
-    .qty-control:focus-within {
-      border-color: var(--border-focus);
-    }
-
-    .qty-input {
-      flex: 1;
-      min-width: 0;
-      width: 100%;
+    .qty-step-btn {
+      width: 28px;
       height: 100%;
       border: none;
       background: transparent;
       color: var(--text-primary);
-      font-size: 15px;
-      font-weight: 600;
-      font-family: inherit;
-      font-variant-numeric: tabular-nums;
-      text-align: center;
-      padding: 0 2px 0 6px;
-      outline: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+      transition: background-color 0.12s, opacity 0.12s;
     }
 
-    .qty-select-wrap {
+    .qty-step-btn:active:not(:disabled) {
+      background-color: var(--neutral-bg);
+    }
+
+    .qty-step-btn:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    .qty-mid-wrap {
       position: relative;
-      width: 20px;
-      flex-shrink: 0;
+      flex: 1;
+      min-width: 0;
       display: flex;
       align-items: center;
       justify-content: center;
+      border-left: 1px solid var(--border-divider);
+      border-right: 1px solid var(--border-divider);
+      background-color: var(--bg-card);
     }
 
-    .qty-select {
+    .qty-display {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+    }
+
+    .qty-overlay-select {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -566,44 +512,11 @@
       font-size: 16px;
     }
 
-    .qty-arrows {
-      display: flex;
-      align-items: stretch;
-      flex-shrink: 0;
-      border-left: 1px solid var(--border-divider);
-    }
-
-    .qty-arrow-btn {
-      width: 23px;
-      height: 100%;
-      border: none;
-      background-color: #FAF8F5;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      padding: 0;
-      transition: background-color 0.12s, opacity 0.12s;
-    }
-
-    .qty-arrow-btn + .qty-arrow-btn {
-      border-left: 1px solid var(--border-divider);
-    }
-
-    .qty-arrow-btn:active:not(:disabled) {
-      background-color: var(--neutral-bg);
-    }
-
-    .qty-arrow-btn:disabled {
-      opacity: 0.3;
-      cursor: default;
-    }
-
-    /* Action Buttons (Row 2, Col 3) */
+    /* Add / Update Action Slot */
     .action-slot {
       display: flex;
       align-items: stretch;
-      gap: 6px;
+      gap: 5px;
       min-width: 0;
     }
 
@@ -611,19 +524,19 @@
       height: var(--control-h);
       border: none;
       border-radius: var(--radius-md);
-      font-size: 15px;
-      font-weight: 600;
+      font-size: 14.5px;
+      font-weight: 700;
       font-family: inherit;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       white-space: nowrap;
-      padding: 0 10px;
+      padding: 0 8px;
       transition: background-color 0.14s, transform 0.08s;
     }
 
-    .btn:active:not(:disabled) {
+    .btn:active {
       transform: scale(0.98);
     }
 
@@ -640,84 +553,29 @@
     .btn-update {
       flex: 1;
       min-width: 0;
-      background-color: var(--edit-bg);
-      color: var(--edit-text);
+      background-color: var(--sage-bg);
+      color: var(--sage-text);
     }
 
     .btn-update:active {
-      background-color: var(--edit-bg-active);
+      background-color: var(--sage-bg-active);
     }
 
-    .btn-cancel-icon {
-      width: 40px;
+    .btn-cancel-edit {
+      width: 36px;
       flex-shrink: 0;
       padding: 0;
       background-color: var(--neutral-bg);
       color: var(--text-primary);
-      font-size: 16px;
+      font-size: 15px;
     }
 
-    .btn-cancel-icon:active {
+    .btn-cancel-edit:active {
       background-color: var(--neutral-bg-active);
     }
 
-    /* History Autocomplete Dropdown */
-    .autocomplete-dropdown {
-      position: absolute;
-      top: calc(100% + 4px);
-      left: 0;
-      min-width: 190px;
-      max-width: 260px;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-input);
-      border-radius: var(--radius-md);
-      box-shadow: 0 8px 20px rgba(74, 74, 72, 0.1);
-      z-index: 35;
-      overflow: hidden;
-      display: none;
-    }
-
-    .autocomplete-dropdown.open {
-      display: block;
-    }
-
-    .autocomplete-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 12px;
-      font-size: 14px;
-      cursor: pointer;
-      border-bottom: 1px solid #F2EFEA;
-    }
-
-    .autocomplete-item:last-child {
-      border-bottom: none;
-    }
-
-    .autocomplete-item:active,
-    .autocomplete-item:hover {
-      background-color: #F7F5F2;
-    }
-
-    .autocomplete-name {
-      color: var(--text-primary);
-      font-weight: 500;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .autocomplete-price {
-      color: var(--text-secondary);
-      font-size: 13px;
-      font-variant-numeric: tabular-nums;
-      flex-shrink: 0;
-    }
-
     /* =========================================
-       Toolbar Row (Aligned with Item Checkboxes)
+       3. Toolbar
        ========================================= */
     .toolbar {
       display: flex;
@@ -736,40 +594,51 @@
       min-width: 0;
     }
 
-    .master-select-btn {
+    /* Pure Square Select-All Checkbox */
+    .master-check-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      width: 28px;
       height: 32px;
       padding: 0;
+      margin-left: -3px;
       border: none;
       background: transparent;
-      color: var(--text-primary);
-      font-family: inherit;
       cursor: pointer;
     }
 
-    .master-select-btn:disabled {
-      opacity: 0.45;
+    .master-check-btn:disabled {
+      opacity: 0.4;
       cursor: default;
     }
 
-    .master-select-btn .checkbox-visual .icon-check,
-    .master-select-btn .checkbox-visual .icon-dash {
+    .checkbox-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      border: 1.5px solid #C5BEB4;
+      background-color: var(--bg-card);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.14s, border-color 0.14s;
+      flex-shrink: 0;
+    }
+
+    .master-check-btn .icon-check,
+    .master-check-btn .icon-dash {
       display: none;
     }
 
-    .master-select-btn.is-checked .checkbox-visual,
-    .master-select-btn.is-indeterminate .checkbox-visual {
-      background-color: var(--primary-bg);
-      border-color: var(--primary-border);
+    .master-check-btn.is-checked .checkbox-box,
+    .master-check-btn.is-indeterminate .checkbox-box {
+      background-color: var(--blue-accent);
+      border-color: var(--blue-accent);
     }
 
-    .master-select-btn.is-checked .checkbox-visual .icon-check {
-      display: block;
-    }
-
-    .master-select-btn.is-indeterminate .checkbox-visual .icon-dash {
+    .master-check-btn.is-checked .icon-check,
+    .master-check-btn.is-indeterminate .icon-dash {
       display: block;
     }
 
@@ -779,7 +648,7 @@
       justify-content: center;
       gap: 3px;
       height: 32px;
-      padding: 0 9px;
+      padding: 0 10px;
       border-radius: 999px;
       border: 1px solid var(--border-input);
       background-color: var(--bg-card);
@@ -801,63 +670,40 @@
       cursor: default;
     }
 
-    .pill-btn.active {
-      background-color: var(--primary-bg);
-      border-color: var(--primary-border);
-      color: var(--primary-text);
+    .pill-btn.sort-active {
+      background-color: var(--blue-light-bg);
+      border-color: var(--blue-light-border);
+      color: var(--blue-text);
     }
 
-    .pill-btn.checked-delete-pill {
-      background-color: var(--checked-del-bg);
-      border-color: var(--checked-del-border);
-      color: var(--checked-del-text);
+    /* Delete Checked Button */
+    .pill-btn.del-checked {
+      background-color: var(--blue-light-bg);
+      border-color: var(--blue-light-border);
+      color: var(--blue-text);
     }
 
-    .pill-btn.checked-delete-pill:active:not(:disabled) {
-      background-color: var(--checked-del-bg-active);
-    }
-
-    .pill-btn.checked-delete-pill.is-confirming {
-      background-color: var(--checked-confirm-bg);
-      border-color: var(--checked-confirm-bg-active);
+    .pill-btn.del-checked.is-confirming {
+      background-color: var(--blue-accent);
+      border-color: var(--blue-accent-active);
       color: #FFFFFF;
     }
 
-    .pill-btn.checked-delete-pill.is-confirming:active:not(:disabled) {
-      background-color: var(--checked-confirm-bg-active);
+    /* Delete All Button */
+    .pill-btn.del-all {
+      background-color: var(--rose-light-bg);
+      border-color: var(--rose-light-border);
+      color: var(--rose-text);
     }
 
-    .pill-btn.danger-pill {
-      background-color: var(--danger-bg);
-      border-color: var(--danger-border);
-      color: var(--danger-text);
-    }
-
-    .pill-btn.danger-pill:active:not(:disabled) {
-      background-color: var(--danger-bg-active);
-    }
-
-    .pill-btn.danger-pill.is-confirming {
-      background-color: var(--danger-confirm-bg);
-      border-color: var(--danger-confirm-bg-active);
+    .pill-btn.del-all.is-confirming {
+      background-color: var(--rose-confirm);
+      border-color: var(--rose-confirm-active);
       color: #FFFFFF;
-    }
-
-    .pill-btn.danger-pill.is-confirming:active:not(:disabled) {
-      background-color: var(--danger-confirm-bg-active);
-    }
-
-    .pill-btn.hidden-inline {
-      display: none;
-    }
-
-    .confirm-check-icon {
-      display: inline-block;
-      flex-shrink: 0;
     }
 
     /* =========================================
-       Single-Row Compact Item Cards
+       4. Shopping List (Single-Row Cards)
        ========================================= */
     .shopping-list {
       display: flex;
@@ -865,50 +711,55 @@
       gap: 7px;
     }
 
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
     .item-row {
       display: flex;
       align-items: center;
       gap: 8px;
       min-height: 52px;
-      max-height: 120px;
+      max-height: 100px;
       background-color: var(--bg-card);
       border: 1px solid var(--border-input);
       border-radius: var(--radius-md);
       padding: 7px 10px;
-      transition: opacity 0.16s, border-color 0.15s, background-color 0.15s;
+      transition: opacity 0.15s, border-color 0.15s, background-color 0.15s;
     }
 
     .item-row.unchecked {
-      opacity: 0.56;
+      opacity: 0.58;
     }
 
     .item-row.editing-active {
       opacity: 1;
-      border-color: var(--border-focus);
-      box-shadow: 0 0 0 1px var(--primary-bg);
+      border-color: var(--sage-text);
+      background-color: #F6FAF7;
     }
 
-    /* Batch & Single Delete Dashed Outline Previews */
-    .item-row.delete-preview-checked {
-      border: 1.5px dashed #6F8496;
-      background-color: #F2F6FA;
+    /* Dashed Highlights for Batch & Single Delete */
+    .item-row.highlight-checked-del {
+      border: 1.5px dashed var(--blue-accent);
+      background-color: var(--blue-highlight-bg);
       opacity: 1;
     }
 
-    .item-row.delete-preview-all,
-    .item-row.delete-confirm-single {
-      border: 1.5px dashed #C48F8F;
-      background-color: #FAF2F2;
+    .item-row.highlight-all-del,
+    .item-row.highlight-single-del {
+      border: 1.5px dashed var(--rose-dashed);
+      background-color: var(--rose-highlight-bg);
       opacity: 1;
     }
 
-    /* Single-Item Exit Animation (220ms) */
+    /* 220ms Smooth Exit Animation */
     .item-row.removing {
       pointer-events: none;
-      background-color: #FAF2F2;
-      border-color: #C48F8F;
       opacity: 0;
-      transform: translateX(10px);
+      transform: translateX(16px);
       max-height: 0;
       min-height: 0;
       padding-top: 0;
@@ -917,8 +768,6 @@
       border-width: 0;
       overflow: hidden;
       transition:
-        background-color 0.08s ease,
-        border-color 0.08s ease,
         opacity 0.22s ease,
         transform 0.22s ease,
         max-height 0.22s ease,
@@ -929,8 +778,7 @@
         border-width 0.22s ease;
     }
 
-    /* Custom 22x22 Checkbox */
-    .checkbox-btn {
+    .row-check-btn {
       width: 28px;
       height: 28px;
       margin: -3px 0 -3px -3px;
@@ -944,36 +792,23 @@
       flex-shrink: 0;
     }
 
-    .checkbox-visual {
-      width: 22px;
-      height: 22px;
-      border-radius: 7px;
-      border: 1.5px solid #C8C2B8;
-      background-color: var(--bg-card);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.14s, border-color 0.14s;
-      flex-shrink: 0;
+    .item-row.checked .checkbox-box {
+      background-color: var(--blue-accent);
+      border-color: var(--blue-accent);
     }
 
-    .item-row.checked .checkbox-visual {
-      background-color: var(--primary-bg);
-      border-color: var(--primary-border);
-    }
-
-    .item-row .checkbox-visual svg {
+    .item-row .checkbox-box svg {
       opacity: 0;
       transform: scale(0.75);
       transition: opacity 0.12s, transform 0.12s;
     }
 
-    .item-row.checked .checkbox-visual svg {
+    .item-row.checked .checkbox-box svg {
       opacity: 1;
       transform: scale(1);
     }
 
-    /* Middle Clickable Item Info */
+    /* Item Name & Tags (NO Strikethrough) */
     .item-info {
       flex: 1;
       min-width: 0;
@@ -1000,23 +835,23 @@
       text-decoration: none;
     }
 
-    .item-badge {
+    .item-tag {
       font-size: 11px;
       font-weight: 600;
       padding: 1px 5px;
       border-radius: 6px;
-      background-color: var(--danger-bg);
-      color: var(--danger-text);
+      background-color: var(--rose-light-bg);
+      color: var(--rose-text);
       white-space: nowrap;
       flex-shrink: 0;
     }
 
-    /* Fixed-Width Inline Quantity Stepper */
+    /* Inline SVG Quantity Stepper */
     .row-stepper {
       display: inline-flex;
       align-items: center;
       justify-content: space-between;
-      width: 76px;
+      width: 72px;
       background-color: var(--bg-page);
       border: 1px solid var(--border-divider);
       border-radius: 999px;
@@ -1024,16 +859,13 @@
       flex-shrink: 0;
     }
 
-    .row-stepper-btn {
-      width: 24px;
-      height: 24px;
+    .row-step-btn {
+      width: 22px;
+      height: 22px;
       border: none;
       border-radius: 50%;
       background-color: var(--bg-card);
       color: var(--text-primary);
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -1041,35 +873,34 @@
       padding: 0;
     }
 
-    .row-stepper-btn:active:not(:disabled) {
+    .row-step-btn:active:not(:disabled) {
       background-color: var(--neutral-bg);
     }
 
-    .row-stepper-btn:disabled {
+    .row-step-btn:disabled {
       opacity: 0.35;
       cursor: default;
     }
 
-    .row-stepper-qty {
-      min-width: 22px;
+    .row-step-qty {
+      min-width: 20px;
       text-align: center;
       font-size: 13px;
       font-weight: 700;
       color: var(--text-primary);
       font-variant-numeric: tabular-nums;
-      padding: 0 2px;
     }
 
     /* Fixed-Width Right-Aligned Subtotal */
     .item-subtotal {
+      width: 64px;
+      min-width: 64px;
+      text-align: right;
       font-size: 15px;
       font-weight: 700;
-      color: var(--primary-text);
+      color: var(--blue-text);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
-      text-align: right;
-      width: 66px;
-      min-width: 66px;
       flex-shrink: 0;
       cursor: pointer;
     }
@@ -1078,38 +909,38 @@
       color: var(--text-secondary);
     }
 
-    /* Single Item Trash Icon Button */
-    .row-delete-btn {
+    /* Minimalist Trash Can Icon */
+    .row-trash-btn {
       width: 28px;
       height: 28px;
+      margin-right: -4px;
       border: none;
       border-radius: 50%;
       background: transparent;
-      color: #9E9992;
+      color: var(--icon-muted);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       padding: 0;
-      margin-right: -4px;
       flex-shrink: 0;
       transition: background-color 0.14s, color 0.14s;
     }
 
-    .row-delete-btn:active {
-      background-color: var(--danger-bg);
-      color: var(--danger-text);
+    .row-trash-btn:active {
+      background-color: var(--rose-light-bg);
+      color: var(--rose-text);
     }
 
-    /* Inline Single-Item Confirm Actions (取消 / 刪除) */
-    .row-confirm-actions {
+    /* Inline Single-Item Confirm Pills */
+    .row-confirm-wrap {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       flex-shrink: 0;
     }
 
-    .row-confirm-btn {
+    .row-confirm-pill {
       height: 30px;
       padding: 0 11px;
       border-radius: 999px;
@@ -1121,11 +952,6 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: background-color 0.14s, transform 0.08s;
-    }
-
-    .row-confirm-btn:active {
-      transform: scale(0.96);
     }
 
     .row-confirm-cancel {
@@ -1134,167 +960,110 @@
       color: var(--text-primary);
     }
 
-    .row-confirm-cancel:active {
-      background-color: var(--neutral-bg);
-    }
-
     .row-confirm-delete {
-      border: 1px solid var(--danger-confirm-bg-active);
-      background-color: var(--danger-confirm-bg);
+      border: 1px solid var(--rose-confirm-active);
+      background-color: var(--rose-confirm);
       color: #FFFFFF;
     }
 
-    .row-confirm-delete:active {
-      background-color: var(--danger-confirm-bg-active);
-    }
-
-    /* =========================================
-       Toast Notification
-       ========================================= */
-    .toast {
-      position: fixed;
-      top: calc(14px + env(safe-area-inset-top));
-      left: 50%;
-      transform: translateX(-50%) translateY(-14px);
-      background-color: rgba(74, 74, 72, 0.92);
-      color: #FFFFFF;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.18s, transform 0.18s;
-      z-index: 150;
-      white-space: nowrap;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* =========================================
-       Compact Mobile Safeguards
-       ========================================= */
+    /* Compact Mobile Tweaks */
     @media (max-width: 374px) {
       .header-summary {
         gap: 6px;
-        margin-right: 8px;
-      }
-      .header-count {
-        font-size: 12px;
+        margin-right: 6px;
       }
       .header-total {
         font-size: 18px;
       }
-      .bar-preset-group {
-        gap: 4px;
-      }
-      .bar-preset-pill {
+      .preset-pill {
         padding: 0 7px;
         font-size: 11.5px;
       }
-      .bar-inline-input {
-        min-width: 58px;
-        padding: 0 8px;
+      .budget-inline-input {
+        min-width: 56px;
         font-size: 13px;
       }
-      .qty-arrow-btn {
-        width: 20px;
-      }
-      .qty-select-wrap {
-        width: 18px;
+      .item-subtotal {
+        width: 58px;
+        min-width: 58px;
       }
       .pill-btn {
-        padding: 0 7px;
+        padding: 0 8px;
         font-size: 11.5px;
-      }
-      .item-subtotal {
-        width: 60px;
-        min-width: 60px;
       }
     }
   </style>
 </head>
 <body>
-  <!-- Fixed Top Two-Row Dashboard -->
-  <div class="sticky-top">
-    <!-- Row 1: Light Morandi Header (Logo + 購物車 | Selected Count + Grand Total) -->
-    <header class="app-header">
-      <div class="app-header-inner">
-        <h1 class="brand-title">
-          <img src="logo.png" alt="購物車" class="brand-logo" onerror="this.style.display='none'">
+  <!-- 1. Fixed Top Dashboard -->
+  <div id="fixedDashboard" class="fixed-dashboard">
+    <!-- Row 1: Light Morandi Header -->
+    <header class="header-row">
+      <div class="header-inner">
+        <h1 class="brand">
+          <span class="brand-logo-wrap">
+            <img
+              src="logo.png"
+              alt="購物車"
+              class="brand-logo-img"
+              onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+            >
+            <svg class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="20" r="1.5"></circle>
+              <circle cx="18" cy="20" r="1.5"></circle>
+              <path d="M2 3h3l2.2 11.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L21 7H6"></path>
+            </svg>
+          </span>
           <span>購物車</span>
         </h1>
 
         <div id="headerSummary" class="header-summary hidden" aria-live="polite">
-          <span id="headerCountText" class="header-count">已選 0 項</span>
-          <span id="grandTotalText" class="header-total">$0</span>
+          <span id="headerCount" class="header-count">已選 0 項</span>
+          <span id="headerTotal" class="header-total">$0</span>
         </div>
       </div>
     </header>
 
-    <!-- Row 2: Full-Width Dark Warm-Taupe Control Bar (折抵金額 | 設定預算) -->
+    <!-- Row 2: Full-Width Dark Warm-Grey Control Bar -->
     <section class="control-bar" aria-label="折抵與預算列">
       <div class="control-bar-inner">
-        <!-- Left: Symmetric Discount Pill + External One-Click Clear -->
-        <div id="discountControls" class="bar-control-group">
-          <button type="button" id="discountPillBtn" class="bar-capsule is-empty" aria-label="設定折抵金額">
-            <div class="bar-capsule-top">
-              <span id="discountLabelText" class="bar-capsule-label">折抵金額</span>
-            </div>
-          </button>
-          <button type="button" id="discountClearBtn" class="bar-clear-btn hidden" aria-label="清除折抵金額" title="清除折抵金額">×</button>
-        </div>
-
-        <!-- Right: Symmetric Budget Pill + External One-Click Clear -->
-        <div id="budgetControls" class="bar-control-group right">
-          <button type="button" id="budgetPillBtn" class="bar-capsule is-empty" aria-label="設定採買預算">
-            <div class="bar-capsule-top">
-              <span id="budgetLabelText" class="bar-capsule-label">設定預算</span>
-              <span id="budgetStatusText" class="budget-pill-status hidden"></span>
-            </div>
-            <div id="budgetTrack" class="budget-track hidden">
-              <div id="budgetFill" class="budget-fill"></div>
-            </div>
-          </button>
-          <button type="button" id="budgetClearBtn" class="bar-clear-btn hidden" aria-label="清除預算" title="清除預算">×</button>
-        </div>
-
-        <!-- Inline Discount Editor (Replaces Row 2 Contents When Active) -->
-        <div id="discountInlineEditor" class="bar-inline-editor hidden" aria-label="快速設定折抵金額">
-          <div class="bar-preset-group">
-            <button type="button" class="bar-preset-pill discount-preset-pill" data-discount-preset="50">50</button>
-            <button type="button" class="bar-preset-pill discount-preset-pill" data-discount-preset="100">100</button>
-            <button type="button" class="bar-preset-pill discount-preset-pill" data-discount-preset="200">200</button>
-            <button type="button" class="bar-preset-pill discount-preset-pill" data-discount-preset="500">500</button>
-          </div>
+        <!-- Left: Discount Capsule OR In-Place Numeric Input -->
+        <div id="discountGroup" class="bar-group">
+          <button type="button" id="discountPillBtn" class="bar-capsule" aria-label="設定折抵金額">折抵金額</button>
           <input
             type="text"
             id="discountInlineInput"
-            class="bar-inline-input"
-            inputmode="decimal"
-            placeholder="自訂"
+            class="discount-inline-input hidden"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            placeholder="折抵金額"
             autocomplete="off"
             enterkeyhint="done"
-            aria-label="自訂折抵金額"
+            aria-label="輸入折抵金額"
           >
+          <button type="button" id="discountClearBtn" class="bar-clear-btn hidden" aria-label="清除折抵金額" title="清除">×</button>
         </div>
 
-        <!-- Inline Budget Editor (Replaces Row 2 Contents When Active) -->
-        <div id="budgetInlineEditor" class="bar-inline-editor hidden" aria-label="快速設定預算">
-          <div class="bar-preset-group">
-            <button type="button" class="bar-preset-pill budget-preset-pill" data-budget-preset="500">500</button>
-            <button type="button" class="bar-preset-pill budget-preset-pill" data-budget-preset="1000">1000</button>
-            <button type="button" class="bar-preset-pill budget-preset-pill" data-budget-preset="2000">2000</button>
-            <button type="button" class="bar-preset-pill budget-preset-pill" data-budget-preset="3000">3000</button>
+        <!-- Right: Budget Capsule -->
+        <div id="budgetGroup" class="bar-group right">
+          <button type="button" id="budgetPillBtn" class="bar-capsule" aria-label="設定預算">設定預算</button>
+          <button type="button" id="budgetClearBtn" class="bar-clear-btn hidden" aria-label="清除預算" title="清除">×</button>
+        </div>
+
+        <!-- Budget Inline Editor (4 Quick Capsules Left + Custom Input Right) -->
+        <div id="budgetInlineEditor" class="budget-inline-editor hidden" aria-label="快速設定預算">
+          <div class="budget-presets">
+            <button type="button" class="preset-pill" data-preset="500">500</button>
+            <button type="button" class="preset-pill" data-preset="1000">1000</button>
+            <button type="button" class="preset-pill" data-preset="2000">2000</button>
+            <button type="button" class="preset-pill" data-preset="3000">3000</button>
           </div>
           <input
             type="text"
             id="budgetInlineInput"
-            class="bar-inline-input"
-            inputmode="decimal"
+            class="budget-inline-input"
+            inputmode="numeric"
+            pattern="[0-9]*"
             placeholder="自訂"
             autocomplete="off"
             enterkeyhint="done"
@@ -1305,30 +1074,27 @@
     </section>
   </div>
 
-  <!-- Main 560px Centered Container -->
-  <div class="app-container">
-    <!-- Frameless 2-Row Equal 3-Column Input Area -->
-    <section id="inputArea" class="input-area" aria-label="商品輸入區">
+  <!-- Main Content -->
+  <div id="appContainer" class="app-container">
+    <!-- 2. Input Area -->
+    <section class="input-card" aria-label="商品輸入區">
       <form id="itemForm" novalidate>
-        <!-- Row 1: 品項名稱 | 單價 | 數量 -->
-        <div class="form-grid-row">
-          <div class="name-field-wrap">
-            <input
-              type="text"
-              id="itemNameInput"
-              class="field-input"
-              placeholder="品項名稱"
-              autocomplete="off"
-              enterkeyhint="next"
-              aria-label="品項名稱"
-            >
-            <div id="autocompleteDropdown" class="autocomplete-dropdown" role="listbox" aria-label="歷史品項建議"></div>
-          </div>
+        <!-- Row 1: Name | Price | Quantity -->
+        <div class="form-row">
+          <input
+            type="text"
+            id="itemNameInput"
+            class="field-input"
+            placeholder="品名"
+            autocomplete="off"
+            enterkeyhint="next"
+            aria-label="品名"
+          >
 
           <input
             type="text"
             id="itemPriceInput"
-            class="field-input field-numeric"
+            class="field-input numeric"
             inputmode="decimal"
             placeholder="單價"
             autocomplete="off"
@@ -1336,57 +1102,42 @@
             aria-label="單價"
           >
 
-          <!-- Compound Quantity Control: Input + Invisible 1-20 Select + Left/Right SVG Arrows -->
-          <div class="qty-control">
-            <input
-              type="text"
-              id="itemQtyInput"
-              class="qty-input field-numeric"
-              inputmode="numeric"
-              pattern="[0-9]*"
-              value="1"
-              autocomplete="off"
-              enterkeyhint="done"
-              aria-label="數量"
-            >
-            <div class="qty-select-wrap" title="快速選擇數量">
-              <select id="itemQtySelect" class="qty-select" aria-label="快速選擇數量">
-                <option value="1" selected>1</option>
-              </select>
+          <div class="qty-box">
+            <button type="button" id="formQtyDec" class="qty-step-btn" aria-label="減少數量">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                <path d="M7 1.5L2.5 5L7 8.5V1.5Z" fill="currentColor"></path>
+              </svg>
+            </button>
+            <div class="qty-mid-wrap" title="快速選擇數量">
+              <span id="formQtyDisplay" class="qty-display">1</span>
+              <select id="formQtySelect" class="qty-overlay-select" aria-label="選擇數量"></select>
             </div>
-            <div class="qty-arrows">
-              <button type="button" id="qtyDecBtn" class="qty-arrow-btn" aria-label="減少數量">
-                <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-                  <path d="M7 1.5L2.5 5L7 8.5V1.5Z" fill="#6B6965"/>
-                </svg>
-              </button>
-              <button type="button" id="qtyIncBtn" class="qty-arrow-btn" aria-label="增加數量">
-                <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-                  <path d="M3 1.5L7.5 5L3 8.5V1.5Z" fill="#6B6965"/>
-                </svg>
-              </button>
-            </div>
+            <button type="button" id="formQtyInc" class="qty-step-btn" aria-label="增加數量">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                <path d="M3 1.5L7.5 5L3 8.5V1.5Z" fill="currentColor"></path>
+              </svg>
+            </button>
           </div>
         </div>
 
-        <!-- Row 2: 折扣 | 折價(元) | ＋加入 (or 更新 + ✕) -->
-        <div class="form-grid-row">
+        <!-- Row 2: Discount | Item Dollar-Off | + Add (or Update + Cancel) -->
+        <div class="form-row">
           <div class="select-wrap">
             <select id="itemDiscountSelect" class="field-select" aria-label="折扣">
               <option value="1" selected>無折扣</option>
               <option value="0.95">95折</option>
               <option value="0.9">9折</option>
+              <option value="0.88">88折</option>
               <option value="0.85">85折</option>
               <option value="0.8">8折</option>
               <option value="0.75">75折</option>
               <option value="0.7">7折</option>
-              <option value="0.6">6折</option>
-              <option value="0.5">5折</option>
               <option value="bogo">買一送一</option>
+              <option value="second_half">第二件半價</option>
             </select>
-            <span class="select-caret-icon" aria-hidden="true">
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                <path d="M2 3.75L6 8.25L10 3.75H2Z" fill="#6B6965"/>
+            <span class="select-caret" aria-hidden="true">
+              <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
+                <path d="M2.5 4L6 8L9.5 4H2.5Z" fill="#6B6965"></path>
               </svg>
             </span>
           </div>
@@ -1394,249 +1145,166 @@
           <input
             type="text"
             id="itemCouponInput"
-            class="field-input field-numeric"
+            class="field-input numeric"
             inputmode="decimal"
-            placeholder="折價(元)"
+            placeholder="單品折抵"
             autocomplete="off"
             enterkeyhint="done"
-            aria-label="折價(元)"
+            aria-label="單品折抵"
           >
 
-          <!-- Normal Mode Button -->
           <div id="addActionSlot" class="action-slot">
-            <button type="submit" class="btn btn-add">＋加入</button>
+            <button type="submit" class="btn btn-add">＋ 加入</button>
           </div>
 
-          <!-- Edit Mode Buttons -->
-          <div id="editActionSlot" class="action-slot" style="display: none;">
+          <div id="editActionSlot" class="action-slot hidden">
             <button type="submit" class="btn btn-update">更新</button>
-            <button type="button" id="cancelEditBtn" class="btn btn-cancel-icon" aria-label="取消編輯" title="取消">✕</button>
+            <button type="button" id="cancelEditBtn" class="btn btn-cancel-edit" aria-label="取消編輯">✕</button>
           </div>
         </div>
       </form>
     </section>
 
-    <!-- Single-Row Toolbar -->
+    <!-- 3. Toolbar -->
     <section class="toolbar" aria-label="清單工具列">
       <div class="toolbar-left">
-        <button type="button" id="masterSelectBtn" class="master-select-btn" aria-label="全選" title="全選" disabled>
-          <span class="checkbox-visual">
-            <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#3A4856" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+        <button type="button" id="masterCheckBtn" class="master-check-btn" aria-label="全選" disabled>
+          <span class="checkbox-box">
+            <svg class="icon-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
-            <svg class="icon-dash" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#3A4856" stroke-width="3.2" stroke-linecap="round">
+            <svg class="icon-dash" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round">
               <line x1="5" y1="12" x2="19" y2="12"></line>
             </svg>
           </span>
         </button>
 
-        <button type="button" id="sortToggleBtn" class="pill-btn" aria-pressed="false">排序(依勾選)</button>
+        <button type="button" id="sortToggleBtn" class="pill-btn">排序: 預設</button>
       </div>
 
       <div class="toolbar-right">
-        <button type="button" id="clearCheckedBtn" class="pill-btn checked-delete-pill" disabled>刪除已勾選</button>
-        <button type="button" id="clearAllBtn" class="pill-btn danger-pill" disabled>刪除全部</button>
+        <button type="button" id="delCheckedBtn" class="pill-btn del-checked" disabled>刪除已勾選</button>
+        <button type="button" id="delAllBtn" class="pill-btn del-all" disabled>刪除全部</button>
       </div>
     </section>
 
-    <!-- Shopping List (No Empty State Placeholder) -->
+    <!-- 4. Shopping List -->
     <main id="shoppingList" class="shopping-list" aria-live="polite"></main>
   </div>
-
-  <!-- Toast Notification -->
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
       'use strict';
 
-      /* =========================================
-         Constants & State
-         ========================================= */
-      const STORAGE_KEY = 'morandi_supermarket_cart_v1';
+      const STORAGE_KEY = 'morandi_cart_pwa_v2';
 
       const DISCOUNT_LABELS = {
         '1': '',
         '0.95': '95折',
         '0.9': '9折',
+        '0.88': '88折',
         '0.85': '85折',
         '0.8': '8折',
         '0.75': '75折',
         '0.7': '7折',
-        '0.6': '6折',
-        '0.5': '5折',
-        'bogo': '買一送一'
+        'bogo': '買一送一',
+        'second_half': '第二件半價'
+      };
+
+      const SORT_MODES = ['default', 'price_desc', 'price_asc'];
+      const SORT_LABELS = {
+        default: '排序: 預設',
+        price_desc: '排序: 價格高→低',
+        price_asc: '排序: 價格低→高'
       };
 
       const state = {
         items: [],
-        history: {},       // { [name]: { price: number, updatedAt: number } }
         budget: 0,
         cartDiscount: 0,
-        sortByChecked: false
+        sortMode: 'default'
       };
 
+      let formQty = 1;
       let editingId = null;
       let pendingDeleteId = null;
-      let activeBarEditor = null; // null | 'discount' | 'budget'
-      let confirmAction = null;   // null | 'checked' | 'all'
-      let confirmTimer = null;
-      let toastTimer = null;
+      let batchConfirm = null; // null | 'checked' | 'all'
+      let batchConfirmTimer = null;
+      let isEditingDiscount = false;
+      let isEditingBudget = false;
 
-      /* =========================================
-         DOM References
-         ========================================= */
       const el = {
-        stickyTop: document.querySelector('.sticky-top'),
-        appContainer: document.querySelector('.app-container'),
+        fixedDashboard: document.getElementById('fixedDashboard'),
+        appContainer: document.getElementById('appContainer'),
 
         headerSummary: document.getElementById('headerSummary'),
-        headerCountText: document.getElementById('headerCountText'),
-        grandTotalText: document.getElementById('grandTotalText'),
+        headerCount: document.getElementById('headerCount'),
+        headerTotal: document.getElementById('headerTotal'),
 
-        discountControls: document.getElementById('discountControls'),
+        discountGroup: document.getElementById('discountGroup'),
         discountPillBtn: document.getElementById('discountPillBtn'),
-        discountClearBtn: document.getElementById('discountClearBtn'),
-        discountLabelText: document.getElementById('discountLabelText'),
-        discountInlineEditor: document.getElementById('discountInlineEditor'),
         discountInlineInput: document.getElementById('discountInlineInput'),
-        discountPresetBtns: document.querySelectorAll('.discount-preset-pill'),
+        discountClearBtn: document.getElementById('discountClearBtn'),
 
-        budgetControls: document.getElementById('budgetControls'),
+        budgetGroup: document.getElementById('budgetGroup'),
         budgetPillBtn: document.getElementById('budgetPillBtn'),
         budgetClearBtn: document.getElementById('budgetClearBtn'),
-        budgetLabelText: document.getElementById('budgetLabelText'),
-        budgetStatusText: document.getElementById('budgetStatusText'),
-        budgetTrack: document.getElementById('budgetTrack'),
-        budgetFill: document.getElementById('budgetFill'),
         budgetInlineEditor: document.getElementById('budgetInlineEditor'),
         budgetInlineInput: document.getElementById('budgetInlineInput'),
-        budgetPresetBtns: document.querySelectorAll('.budget-preset-pill'),
+        budgetPresetBtns: document.querySelectorAll('.preset-pill'),
 
-        inputArea: document.getElementById('inputArea'),
         itemForm: document.getElementById('itemForm'),
         itemNameInput: document.getElementById('itemNameInput'),
-        autocompleteDropdown: document.getElementById('autocompleteDropdown'),
         itemPriceInput: document.getElementById('itemPriceInput'),
-        itemQtyInput: document.getElementById('itemQtyInput'),
-        itemQtySelect: document.getElementById('itemQtySelect'),
-        qtyDecBtn: document.getElementById('qtyDecBtn'),
-        qtyIncBtn: document.getElementById('qtyIncBtn'),
+        formQtyDec: document.getElementById('formQtyDec'),
+        formQtyInc: document.getElementById('formQtyInc'),
+        formQtyDisplay: document.getElementById('formQtyDisplay'),
+        formQtySelect: document.getElementById('formQtySelect'),
         itemDiscountSelect: document.getElementById('itemDiscountSelect'),
         itemCouponInput: document.getElementById('itemCouponInput'),
-
         addActionSlot: document.getElementById('addActionSlot'),
         editActionSlot: document.getElementById('editActionSlot'),
         cancelEditBtn: document.getElementById('cancelEditBtn'),
 
-        masterSelectBtn: document.getElementById('masterSelectBtn'),
+        masterCheckBtn: document.getElementById('masterCheckBtn'),
         sortToggleBtn: document.getElementById('sortToggleBtn'),
-        clearCheckedBtn: document.getElementById('clearCheckedBtn'),
-        clearAllBtn: document.getElementById('clearAllBtn'),
-        shoppingList: document.getElementById('shoppingList'),
-
-        toast: document.getElementById('toast')
+        delCheckedBtn: document.getElementById('delCheckedBtn'),
+        delAllBtn: document.getElementById('delAllBtn'),
+        shoppingList: document.getElementById('shoppingList')
       };
 
       /* =========================================
-         Utility Helpers
+         Utilities
          ========================================= */
       function syncTopOffset() {
-        if (!el.stickyTop || !el.appContainer) return;
-        const headerHeight = el.stickyTop.getBoundingClientRect().height;
-        el.appContainer.style.paddingTop = `${Math.ceil(headerHeight) + 12}px`;
+        if (!el.fixedDashboard || !el.appContainer) return;
+        const h = el.fixedDashboard.getBoundingClientRect().height;
+        el.appContainer.style.paddingTop = Math.ceil(h) + 12 + 'px';
       }
 
-      function populateQtySelect() {
-        el.itemQtySelect.innerHTML = '';
-        for (let i = 1; i <= 20; i++) {
-          const opt = document.createElement('option');
-          opt.value = String(i);
-          opt.textContent = String(i);
-          if (i === 1) opt.selected = true;
-          el.itemQtySelect.appendChild(opt);
-        }
-        setQtyValue(1);
-      }
-
-      function sanitizeIntInput(raw) {
-        return String(raw)
+      function sanitizeInt(raw) {
+        return String(raw || '')
           .replace(/[０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
           .replace(/[^0-9]/g, '');
       }
 
-      function sanitizeDecimalInput(raw) {
-        let str = String(raw)
+      function sanitizeDecimal(raw) {
+        let str = String(raw || '')
           .replace(/[０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
           .replace(/．/g, '.')
           .replace(/[^0-9.]/g, '');
-
         const parts = str.split('.');
-        if (parts.length > 2) {
-          str = parts[0] + '.' + parts.slice(1).join('');
-        }
-        if (parts[1] && parts[1].length > 2) {
-          str = parts[0] + '.' + parts[1].slice(0, 2);
-        }
+        if (parts.length > 2) str = parts[0] + '.' + parts.slice(1).join('');
+        if (parts[1] && parts[1].length > 2) str = parts[0] + '.' + parts[1].slice(0, 2);
         return str;
       }
 
-      function getQtyValue() {
-        const parsed = parseInt(sanitizeIntInput(el.itemQtyInput.value), 10);
-        return (!isNaN(parsed) && parsed >= 1) ? parsed : 1;
-      }
-
-      function setQtyValue(val) {
-        const safe = Math.max(1, parseInt(val, 10) || 1);
-        el.itemQtyInput.value = String(safe);
-        if (safe >= 1 && safe <= 20) {
-          el.itemQtySelect.value = String(safe);
-        }
-        el.qtyDecBtn.disabled = safe <= 1;
-      }
-
-      function formatIntMoney(amount) {
-        const rounded = Math.max(0, Math.round(Number(amount) || 0));
-        return rounded.toLocaleString('zh-TW');
-      }
-
-      function formatPriceDisplay(amount) {
-        const num = Math.round((Number(amount) || 0) * 100) / 100;
-        const isInt = Math.abs(num - Math.round(num)) < 0.001;
-        return num.toLocaleString('zh-TW', {
-          minimumFractionDigits: isInt ? 0 : 1,
-          maximumFractionDigits: 2
-        });
-      }
-
-      /**
-       * Item subtotal calculation:
-       * Apply percentage discount or BOGO first, then subtract fixed dollar-off coupon,
-       * rounded to nearest integer (minimum 0).
-       */
-      function calcItemSubtotal(item) {
-        const price = Number(item.price) || 0;
-        const qty = Math.max(1, parseInt(item.qty, 10) || 1);
-        const coupon = Number(item.dollarOff) || 0;
-        const disc = String(item.discount || '1');
-
-        let base;
-        if (disc === 'bogo') {
-          base = Math.ceil(qty / 2) * price;
-        } else {
-          const factor = parseFloat(disc);
-          base = price * qty * (isNaN(factor) ? 1 : factor);
-        }
-
-        return Math.max(0, Math.round(base - coupon));
-      }
-
-      function generateId() {
-        return Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      function formatMoney(num) {
+        return Math.max(0, Math.round(Number(num) || 0)).toLocaleString('zh-TW');
       }
 
       function escapeHtml(str) {
-        return String(str)
+        return String(str || '')
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
@@ -1644,61 +1312,67 @@
           .replace(/'/g, '&#39;');
       }
 
-      function showToast(message) {
-        el.toast.textContent = message;
-        el.toast.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          el.toast.classList.remove('show');
-        }, 1800);
+      function generateId() {
+        return Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
       }
 
-      function selectAllInInput(inputEl) {
-        const len = inputEl.value.length;
-        if (len === 0) return;
+      function calcItemSubtotal(item) {
+        const price = Number(item.price) || 0;
+        const qty = Math.max(1, parseInt(item.qty, 10) || 1);
+        const coupon = Number(item.coupon) || 0;
+        const disc = String(item.discount || '1');
+
+        let base = price * qty;
+        if (disc === 'bogo') {
+          base = Math.ceil(qty / 2) * price;
+        } else if (disc === 'second_half') {
+          const pairs = Math.floor(qty / 2);
+          const rem = qty % 2;
+          base = (pairs * 1.5 + rem) * price;
+        } else {
+          const factor = parseFloat(disc);
+          if (!isNaN(factor)) base = price * qty * factor;
+        }
+
+        return Math.max(0, Math.round(base - coupon));
+      }
+
+      function selectAllText(inputEl) {
+        if (!inputEl || !inputEl.value) return;
         inputEl.select();
         try {
-          inputEl.setSelectionRange(0, len);
+          inputEl.setSelectionRange(0, inputEl.value.length);
         } catch (err) {
-          // Safe fallback
+          // Ignore on unsupported input types
         }
       }
 
-      /**
-       * Reliably selects all text on focus for both iOS Safari and desktop browsers.
-       */
-      function enableAutoSelect(inputEl) {
-        let justFocused = false;
-
+      function bindAutoSelect(inputEl) {
+        let focused = false;
         const doSelect = () => {
-          if (document.activeElement !== inputEl) return;
-          selectAllInInput(inputEl);
+          if (document.activeElement === inputEl) selectAllText(inputEl);
         };
-
         inputEl.addEventListener('focus', () => {
-          justFocused = true;
+          focused = true;
           doSelect();
           requestAnimationFrame(doSelect);
-          setTimeout(doSelect, 40);
+          setTimeout(doSelect, 35);
         });
-
-        const keepSelectionOnRelease = (e) => {
-          if (justFocused) {
+        inputEl.addEventListener('mouseup', (e) => {
+          if (focused) {
             e.preventDefault();
             doSelect();
-            justFocused = false;
+            focused = false;
           }
-        };
-
-        inputEl.addEventListener('mouseup', keepSelectionOnRelease);
-        inputEl.addEventListener('pointerup', keepSelectionOnRelease);
+        });
+        inputEl.addEventListener('click', doSelect);
         inputEl.addEventListener('blur', () => {
-          justFocused = false;
+          focused = false;
         });
       }
 
       /* =========================================
-         LocalStorage Persistence
+         Storage
          ========================================= */
       function loadState() {
         try {
@@ -1707,35 +1381,26 @@
           const parsed = JSON.parse(raw);
           if (!parsed || typeof parsed !== 'object') return;
 
-          state.items = Array.isArray(parsed.items)
-            ? parsed.items.map(it => ({
-                id: it.id || generateId(),
-                name: String(it.name || ''),
-                price: Number(it.price) || 0,
-                qty: Math.max(1, parseInt(it.qty, 10) || 1),
-                discount: Object.prototype.hasOwnProperty.call(DISCOUNT_LABELS, String(it.discount || '1'))
-                  ? String(it.discount || '1')
-                  : '1',
-                dollarOff: Number(it.dollarOff) > 0 ? Number(it.dollarOff) : 0,
-                checked: it.checked !== false,
-                createdAt: it.createdAt || Date.now()
-              }))
-            : [];
-
-          state.budget = Number(parsed.budget) > 0 ? Math.round(Number(parsed.budget) * 100) / 100 : 0;
-
-          const storedDiscount = parsed.cartDiscount !== undefined
-            ? parsed.cartDiscount
-            : parsed.flatDiscount;
-          state.cartDiscount = Number(storedDiscount) > 0 ? Math.round(Number(storedDiscount) * 100) / 100 : 0;
-
-          state.sortByChecked = Boolean(
-            parsed.sortByChecked !== undefined ? parsed.sortByChecked : parsed.sinkUnchecked
-          );
-
-          state.history = (parsed.history && typeof parsed.history === 'object') ? parsed.history : {};
+          if (Array.isArray(parsed.items)) {
+            state.items = parsed.items.map(it => ({
+              id: it.id || generateId(),
+              name: String(it.name || ''),
+              price: Number(it.price) || 0,
+              qty: Math.min(20, Math.max(1, parseInt(it.qty, 10) || 1)),
+              discount: Object.prototype.hasOwnProperty.call(DISCOUNT_LABELS, String(it.discount))
+                ? String(it.discount)
+                : '1',
+              coupon: Number(it.coupon) > 0 ? Number(it.coupon) : 0,
+              checked: it.checked !== false
+            }));
+          }
+          state.budget = Number(parsed.budget) > 0 ? Math.round(Number(parsed.budget)) : 0;
+          state.cartDiscount = Number(parsed.cartDiscount) > 0 ? Math.round(Number(parsed.cartDiscount)) : 0;
+          if (SORT_MODES.includes(parsed.sortMode)) {
+            state.sortMode = parsed.sortMode;
+          }
         } catch (err) {
-          console.warn('讀取暫存資料失敗:', err);
+          console.warn('localStorage load error:', err);
         }
       }
 
@@ -1743,292 +1408,226 @@
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (err) {
-          console.warn('儲存暫存資料失敗:', err);
-        }
-      }
-
-      function recordHistory(name, price) {
-        const trimmed = name.trim();
-        if (!trimmed) return;
-        state.history[trimmed] = {
-          price: price,
-          updatedAt: Date.now()
-        };
-        const keys = Object.keys(state.history);
-        if (keys.length > 80) {
-          keys.sort((a, b) => (state.history[b].updatedAt || 0) - (state.history[a].updatedAt || 0));
-          const trimmedHistory = {};
-          keys.slice(0, 80).forEach(k => { trimmedHistory[k] = state.history[k]; });
-          state.history = trimmedHistory;
+          console.warn('localStorage save error:', err);
         }
       }
 
       /* =========================================
-         Inline Row 2 Editors: Discount & Budget (Silent, No Modal)
+         Form Quantity Helpers (1-20)
          ========================================= */
-      function updateBarPresetHighlights() {
-        el.discountPresetBtns.forEach(btn => {
-          const val = Number(btn.dataset.discountPreset);
-          btn.classList.toggle('active-discount', state.cartDiscount > 0 && state.cartDiscount === val);
-        });
+      function initQtySelect() {
+        el.formQtySelect.innerHTML = '';
+        for (let i = 1; i <= 20; i++) {
+          const opt = document.createElement('option');
+          opt.value = String(i);
+          opt.textContent = String(i);
+          el.formQtySelect.appendChild(opt);
+        }
+        setFormQty(1);
+      }
+
+      function setFormQty(val) {
+        formQty = Math.min(20, Math.max(1, parseInt(val, 10) || 1));
+        el.formQtyDisplay.textContent = String(formQty);
+        el.formQtySelect.value = String(formQty);
+        el.formQtyDec.disabled = formQty <= 1;
+        el.formQtyInc.disabled = formQty >= 20;
+      }
+
+      /* =========================================
+         Row 2 Inline Editors (Silent)
+         ========================================= */
+      function openDiscountEditor() {
+        if (isEditingBudget) closeBudgetEditor();
+        if (isEditingDiscount) return;
+        isEditingDiscount = true;
+
+        el.discountPillBtn.classList.add('hidden');
+        el.discountClearBtn.classList.add('hidden');
+        el.discountInlineInput.classList.remove('hidden');
+        el.discountInlineInput.value = state.cartDiscount > 0 ? String(state.cartDiscount) : '';
+
+        el.discountInlineInput.focus();
+        selectAllText(el.discountInlineInput);
+        setTimeout(() => selectAllText(el.discountInlineInput), 30);
+      }
+
+      function closeDiscountEditor(cancel) {
+        if (!isEditingDiscount) return;
+        isEditingDiscount = false;
+
+        if (!cancel) {
+          const parsed = parseInt(sanitizeInt(el.discountInlineInput.value), 10);
+          state.cartDiscount = (!isNaN(parsed) && parsed > 0) ? parsed : 0;
+          saveState();
+        }
+
+        el.discountInlineInput.classList.add('hidden');
+        el.discountPillBtn.classList.remove('hidden');
+        if (document.activeElement === el.discountInlineInput) {
+          el.discountInlineInput.blur();
+        }
+        renderDashboard();
+      }
+
+      function openBudgetEditor() {
+        if (isEditingDiscount) closeDiscountEditor(false);
+        if (isEditingBudget) return;
+        isEditingBudget = true;
+
+        el.discountGroup.classList.add('hidden');
+        el.budgetGroup.classList.add('hidden');
+        el.budgetInlineEditor.classList.remove('hidden');
+
         el.budgetPresetBtns.forEach(btn => {
-          const val = Number(btn.dataset.budgetPreset);
+          const val = Number(btn.dataset.preset);
           btn.classList.toggle('active', state.budget > 0 && state.budget === val);
         });
+
+        el.budgetInlineInput.value = state.budget > 0 ? String(state.budget) : '';
+        el.budgetInlineInput.focus();
+        selectAllText(el.budgetInlineInput);
+        setTimeout(() => selectAllText(el.budgetInlineInput), 30);
       }
 
-      function openInlineBarEditor(type) {
-        if (activeBarEditor === type) return;
-        if (activeBarEditor) {
-          commitAndCloseInlineBarEditor();
-        }
+      function closeBudgetEditor(explicitVal, cancel) {
+        if (!isEditingBudget) return;
+        isEditingBudget = false;
 
-        activeBarEditor = type;
-        updateBarPresetHighlights();
-
-        el.discountControls.classList.add('hidden');
-        el.budgetControls.classList.add('hidden');
-
-        if (type === 'discount') {
-          el.discountInlineInput.value = state.cartDiscount > 0 ? String(state.cartDiscount) : '';
-          el.budgetInlineEditor.classList.add('hidden');
-          el.discountInlineEditor.classList.remove('hidden');
-          syncTopOffset();
-
-          el.discountInlineInput.focus();
-          selectAllInInput(el.discountInlineInput);
-          setTimeout(() => {
-            if (document.activeElement === el.discountInlineInput) {
-              selectAllInInput(el.discountInlineInput);
-            }
-          }, 30);
-        } else if (type === 'budget') {
-          el.budgetInlineInput.value = state.budget > 0 ? String(state.budget) : '';
-          el.discountInlineEditor.classList.add('hidden');
-          el.budgetInlineEditor.classList.remove('hidden');
-          syncTopOffset();
-
-          el.budgetInlineInput.focus();
-          selectAllInInput(el.budgetInlineInput);
-          setTimeout(() => {
-            if (document.activeElement === el.budgetInlineInput) {
-              selectAllInInput(el.budgetInlineInput);
-            }
-          }, 30);
-        }
-      }
-
-      function commitAndCloseInlineBarEditor(explicitValue) {
-        if (!activeBarEditor) return;
-        const closingType = activeBarEditor;
-        activeBarEditor = null;
-
-        if (closingType === 'discount') {
-          let nextDiscount = 0;
-          if (typeof explicitValue === 'number') {
-            nextDiscount = explicitValue > 0 ? Math.round(explicitValue * 100) / 100 : 0;
+        if (!cancel) {
+          if (typeof explicitVal === 'number') {
+            state.budget = explicitVal > 0 ? Math.round(explicitVal) : 0;
           } else {
-            const parsed = parseFloat(sanitizeDecimalInput(el.discountInlineInput.value));
-            nextDiscount = (!isNaN(parsed) && parsed > 0) ? Math.round(parsed * 100) / 100 : 0;
+            const parsed = parseInt(sanitizeInt(el.budgetInlineInput.value), 10);
+            state.budget = (!isNaN(parsed) && parsed > 0) ? parsed : 0;
           }
-          state.cartDiscount = nextDiscount;
-          el.discountInlineEditor.classList.add('hidden');
-          if (document.activeElement === el.discountInlineInput) {
-            el.discountInlineInput.blur();
-          }
-        } else if (closingType === 'budget') {
-          let nextBudget = 0;
-          if (typeof explicitValue === 'number') {
-            nextBudget = explicitValue > 0 ? Math.round(explicitValue * 100) / 100 : 0;
-          } else {
-            const parsed = parseFloat(sanitizeDecimalInput(el.budgetInlineInput.value));
-            nextBudget = (!isNaN(parsed) && parsed > 0) ? Math.round(parsed * 100) / 100 : 0;
-          }
-          state.budget = nextBudget;
-          el.budgetInlineEditor.classList.add('hidden');
-          if (document.activeElement === el.budgetInlineInput) {
-            el.budgetInlineInput.blur();
-          }
+          saveState();
         }
 
-        saveState();
-        el.discountControls.classList.remove('hidden');
-        el.budgetControls.classList.remove('hidden');
-        renderSummaryAndBudget();
-        syncTopOffset();
+        el.budgetInlineEditor.classList.add('hidden');
+        el.discountGroup.classList.remove('hidden');
+        el.budgetGroup.classList.remove('hidden');
+        if (document.activeElement === el.budgetInlineInput) {
+          el.budgetInlineInput.blur();
+        }
+        renderDashboard();
       }
 
       /* =========================================
-         History Autocomplete
+         Confirmations & Edit Mode
          ========================================= */
-      function renderAutocomplete() {
-        const query = el.itemNameInput.value.trim().toLowerCase();
-        const entries = Object.entries(state.history)
-          .sort((a, b) => (b[1].updatedAt || 0) - (a[1].updatedAt || 0));
-
-        const matches = query
-          ? entries.filter(([name]) => name.toLowerCase().includes(query)).slice(0, 6)
-          : entries.slice(0, 5);
-
-        if (matches.length === 0) {
-          closeAutocomplete();
-          return;
-        }
-
-        if (matches.length === 1 && matches[0][0].toLowerCase() === query && el.itemPriceInput.value !== '') {
-          closeAutocomplete();
-          return;
-        }
-
-        el.autocompleteDropdown.innerHTML = matches.map(([name, info]) => `
-          <div class="autocomplete-item" role="option" data-name="${escapeHtml(name)}" data-price="${info.price}">
-            <span class="autocomplete-name">${escapeHtml(name)}</span>
-            <span class="autocomplete-price">$${formatPriceDisplay(info.price)}</span>
-          </div>
-        `).join('');
-
-        el.autocompleteDropdown.classList.add('open');
-      }
-
-      function closeAutocomplete() {
-        el.autocompleteDropdown.classList.remove('open');
-      }
-
-      /* =========================================
-         Inline Batch & Single-Item Delete Confirmation
-         ========================================= */
-      function resetInlineConfirm(shouldRender) {
-        const wasActive = confirmAction !== null;
-        confirmAction = null;
-        clearTimeout(confirmTimer);
-        confirmTimer = null;
-        if (shouldRender && wasActive) {
+      function clearBatchConfirm(shouldRender) {
+        const had = batchConfirm !== null;
+        batchConfirm = null;
+        clearTimeout(batchConfirmTimer);
+        batchConfirmTimer = null;
+        if (shouldRender && had) {
           renderToolbar();
           renderList();
         }
       }
 
-      function resetSingleDeleteConfirm(shouldRender) {
-        const wasActive = pendingDeleteId !== null;
+      function startBatchConfirm(type) {
         pendingDeleteId = null;
-        if (shouldRender && wasActive) {
-          renderList();
-        }
-      }
-
-      function enterInlineConfirm(action) {
-        pendingDeleteId = null;
-        confirmAction = action;
-        clearTimeout(confirmTimer);
-        confirmTimer = setTimeout(() => {
-          resetInlineConfirm(true);
-        }, 3000);
+        batchConfirm = type;
+        clearTimeout(batchConfirmTimer);
+        batchConfirmTimer = setTimeout(() => clearBatchConfirm(true), 3000);
         renderToolbar();
         renderList();
       }
 
-      /* =========================================
-         Add / Edit Mode Management
-         ========================================= */
-      function enterEditMode(itemId) {
-        const item = state.items.find(i => i.id === itemId);
-        if (!item) return;
-
+      function clearSingleConfirm(shouldRender) {
+        const had = pendingDeleteId !== null;
         pendingDeleteId = null;
+        if (shouldRender && had) renderList();
+      }
+
+      function enterEditMode(id) {
+        const item = state.items.find(i => i.id === id);
+        if (!item) return;
+        pendingDeleteId = null;
+        clearBatchConfirm(false);
         editingId = item.id;
-        el.addActionSlot.style.display = 'none';
-        el.editActionSlot.style.display = 'flex';
 
         el.itemNameInput.value = item.name;
         el.itemPriceInput.value = String(item.price);
-        setQtyValue(item.qty);
-        el.itemDiscountSelect.value = Object.prototype.hasOwnProperty.call(DISCOUNT_LABELS, String(item.discount))
-          ? String(item.discount)
-          : '1';
-        el.itemCouponInput.value = item.dollarOff > 0 ? String(item.dollarOff) : '';
+        setFormQty(item.qty);
+        el.itemDiscountSelect.value = item.discount || '1';
+        el.itemCouponInput.value = item.coupon > 0 ? String(item.coupon) : '';
 
-        closeAutocomplete();
+        el.addActionSlot.classList.add('hidden');
+        el.editActionSlot.classList.remove('hidden');
+
         renderAll();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      function resetFormToDefault() {
+      function resetForm() {
         editingId = null;
-        el.addActionSlot.style.display = 'flex';
-        el.editActionSlot.style.display = 'none';
-
         el.itemNameInput.value = '';
         el.itemPriceInput.value = '';
-        setQtyValue(1);
+        setFormQty(1);
         el.itemDiscountSelect.value = '1';
         el.itemCouponInput.value = '';
 
-        closeAutocomplete();
+        el.addActionSlot.classList.remove('hidden');
+        el.editActionSlot.classList.add('hidden');
         renderAll();
-      }
-
-      function handleFormSubmit(e) {
-        e.preventDefault();
-
-        const name = el.itemNameInput.value.trim();
-        const priceStr = sanitizeDecimalInput(el.itemPriceInput.value);
-        const price = parseFloat(priceStr);
-        const qty = getQtyValue();
-        const discount = el.itemDiscountSelect.value || '1';
-        const couponVal = parseFloat(sanitizeDecimalInput(el.itemCouponInput.value));
-        const dollarOff = (!isNaN(couponVal) && couponVal > 0) ? Math.round(couponVal * 100) / 100 : 0;
-
-        if (!name) {
-          showToast('請輸入品項名稱');
-          el.itemNameInput.focus();
-          return;
-        }
-
-        if (isNaN(price) || price < 0) {
-          showToast('請輸入單價');
-          el.itemPriceInput.focus();
-          return;
-        }
-
-        recordHistory(name, price);
-        resetInlineConfirm(false);
-        pendingDeleteId = null;
-
-        if (editingId) {
-          const target = state.items.find(i => i.id === editingId);
-          if (target) {
-            target.name = name;
-            target.price = price;
-            target.qty = qty;
-            target.discount = discount;
-            target.dollarOff = dollarOff;
-            showToast('已更新');
-          }
-          saveState();
-          resetFormToDefault();
-        } else {
-          state.items.push({
-            id: generateId(),
-            name: name,
-            price: price,
-            qty: qty,
-            discount: discount,
-            dollarOff: dollarOff,
-            checked: true,
-            createdAt: Date.now()
-          });
-          saveState();
-          resetFormToDefault();
-        }
       }
 
       /* =========================================
          Rendering
          ========================================= */
       function renderAll() {
-        renderList();
-        renderSummaryAndBudget();
+        renderDashboard();
         renderToolbar();
+        renderList();
+      }
+
+      function renderDashboard() {
+        const checkedItems = state.items.filter(i => i.checked);
+        const itemCount = checkedItems.length;
+        const totalPieces = checkedItems.reduce((sum, i) => sum + (parseInt(i.qty, 10) || 1), 0);
+        const subtotalSum = checkedItems.reduce((sum, i) => sum + calcItemSubtotal(i), 0);
+        const netTotal = Math.max(0, subtotalSum - state.cartDiscount);
+
+        // Row 1 Right: Hide completely when 0 items selected
+        if (itemCount === 0) {
+          el.headerSummary.classList.add('hidden');
+        } else {
+          el.headerSummary.classList.remove('hidden');
+          el.headerCount.textContent = totalPieces > itemCount
+            ? `已選 ${itemCount} 項・共 ${totalPieces} 件`
+            : `已選 ${itemCount} 項`;
+          el.headerTotal.textContent = `$${formatMoney(netTotal)}`;
+          el.headerTotal.classList.toggle('over-budget', state.budget > 0 && netTotal > state.budget);
+        }
+
+        // Row 2 Left: Discount capsule
+        if (!isEditingDiscount) {
+          if (state.cartDiscount > 0) {
+            el.discountPillBtn.textContent = `折抵 $${formatMoney(state.cartDiscount)}`;
+            el.discountPillBtn.classList.add('discount-active');
+            el.discountClearBtn.classList.remove('hidden');
+          } else {
+            el.discountPillBtn.textContent = '折抵金額';
+            el.discountPillBtn.classList.remove('discount-active');
+            el.discountClearBtn.classList.add('hidden');
+          }
+        }
+
+        // Row 2 Right: Budget capsule
+        if (!isEditingBudget) {
+          if (state.budget > 0) {
+            el.budgetPillBtn.textContent = `預算 $${formatMoney(state.budget)}`;
+            el.budgetPillBtn.classList.add('budget-active');
+            el.budgetClearBtn.classList.remove('hidden');
+          } else {
+            el.budgetPillBtn.textContent = '設定預算';
+            el.budgetPillBtn.classList.remove('budget-active');
+            el.budgetClearBtn.classList.add('hidden');
+          }
+        }
       }
 
       function renderToolbar() {
@@ -2036,213 +1635,112 @@
         const checkedCount = state.items.filter(i => i.checked).length;
         const allChecked = totalCount > 0 && checkedCount === totalCount;
         const someChecked = checkedCount > 0 && checkedCount < totalCount;
-        const labelText = allChecked ? '全不選' : '全選';
 
-        if (
-          (confirmAction === 'checked' && checkedCount === 0) ||
-          (confirmAction === 'all' && totalCount === 0)
-        ) {
-          resetInlineConfirm(false);
+        if ((batchConfirm === 'checked' && checkedCount === 0) || (batchConfirm === 'all' && totalCount === 0)) {
+          clearBatchConfirm(false);
         }
 
-        el.masterSelectBtn.disabled = totalCount === 0;
-        el.masterSelectBtn.classList.toggle('is-checked', allChecked);
-        el.masterSelectBtn.classList.toggle('is-indeterminate', someChecked);
-        el.masterSelectBtn.setAttribute(
-          'aria-checked',
-          allChecked ? 'true' : (someChecked ? 'mixed' : 'false')
-        );
-        el.masterSelectBtn.setAttribute('aria-label', labelText);
-        el.masterSelectBtn.setAttribute('title', labelText);
+        el.masterCheckBtn.disabled = totalCount === 0;
+        el.masterCheckBtn.classList.toggle('is-checked', allChecked);
+        el.masterCheckBtn.classList.toggle('is-indeterminate', someChecked);
+        el.masterCheckBtn.setAttribute('aria-label', allChecked ? '取消全選' : '全選');
 
-        el.sortToggleBtn.classList.toggle('active', state.sortByChecked);
-        el.sortToggleBtn.setAttribute('aria-pressed', String(state.sortByChecked));
+        el.sortToggleBtn.textContent = SORT_LABELS[state.sortMode];
+        el.sortToggleBtn.classList.toggle('sort-active', state.sortMode !== 'default');
 
-        el.clearCheckedBtn.disabled = checkedCount === 0;
-        el.clearAllBtn.disabled = totalCount === 0;
+        el.delCheckedBtn.disabled = checkedCount === 0;
+        el.delAllBtn.disabled = totalCount === 0;
 
-        if (confirmAction === 'checked') {
-          el.clearCheckedBtn.classList.remove('hidden-inline');
-          el.clearCheckedBtn.classList.add('is-confirming');
-          el.clearCheckedBtn.innerHTML =
-            '<span>刪除</span>' +
-            '<svg class="confirm-check-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">' +
-              '<rect x="1.25" y="1.25" width="13.5" height="13.5" rx="3.2" stroke="#FFFFFF" stroke-width="1.5" fill="rgba(255,255,255,0.18)"/>' +
-              '<polyline points="4.2 8.2 6.8 10.8 11.8 5.2" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
-            '</svg>' +
-            `<span>${checkedCount}個項目？</span>`;
-          el.clearAllBtn.classList.add('hidden-inline');
-          el.clearAllBtn.classList.remove('is-confirming');
-        } else if (confirmAction === 'all') {
-          el.clearAllBtn.classList.remove('hidden-inline');
-          el.clearAllBtn.classList.add('is-confirming');
-          el.clearAllBtn.textContent = `刪除全部${totalCount}個項目？`;
-          el.clearCheckedBtn.classList.add('hidden-inline');
-          el.clearCheckedBtn.classList.remove('is-confirming');
+        if (batchConfirm === 'checked') {
+          el.delCheckedBtn.classList.remove('hidden');
+          el.delCheckedBtn.classList.add('is-confirming');
+          el.delCheckedBtn.textContent = `刪除 ☑ ${checkedCount}個項目？`;
+          el.delAllBtn.classList.add('hidden');
+          el.delAllBtn.classList.remove('is-confirming');
+        } else if (batchConfirm === 'all') {
+          el.delAllBtn.classList.remove('hidden');
+          el.delAllBtn.classList.add('is-confirming');
+          el.delAllBtn.textContent = `刪除全部${totalCount}個項目？`;
+          el.delCheckedBtn.classList.add('hidden');
+          el.delCheckedBtn.classList.remove('is-confirming');
         } else {
-          el.clearCheckedBtn.classList.remove('hidden-inline', 'is-confirming');
-          el.clearCheckedBtn.textContent = '刪除已勾選';
-          el.clearAllBtn.classList.remove('hidden-inline', 'is-confirming');
-          el.clearAllBtn.textContent = '刪除全部';
-        }
-      }
-
-      function renderSummaryAndBudget() {
-        const checkedItems = state.items.filter(i => i.checked);
-        const totalQty = checkedItems.reduce((sum, item) => sum + (parseInt(item.qty, 10) || 1), 0);
-        const hasMultiQty = checkedItems.some(item => (parseInt(item.qty, 10) || 1) > 1);
-        const subtotalSum = checkedItems.reduce((sum, item) => sum + calcItemSubtotal(item), 0);
-        const netTotal = Math.max(0, Math.round(subtotalSum - state.cartDiscount));
-
-        // Row 1 Right: Hide both selected count and grand total when 0 items selected
-        if (checkedItems.length === 0) {
-          el.headerSummary.classList.add('hidden');
-        } else {
-          el.headerSummary.classList.remove('hidden');
-          el.headerCountText.textContent = hasMultiQty
-            ? `已選 ${checkedItems.length} 項・共 ${totalQty} 件`
-            : `已選 ${checkedItems.length} 項`;
-          el.grandTotalText.textContent = `$${formatIntMoney(netTotal)}`;
-        }
-
-        // Row 2 Left: Discount Pill & External × Clear Button
-        if (state.cartDiscount > 0) {
-          el.discountPillBtn.classList.remove('is-empty');
-          el.discountPillBtn.classList.add('is-discount-active');
-          el.discountLabelText.textContent = `折抵 $${formatPriceDisplay(state.cartDiscount)}`;
-          el.discountClearBtn.classList.remove('hidden');
-        } else {
-          el.discountPillBtn.classList.add('is-empty');
-          el.discountPillBtn.classList.remove('is-discount-active');
-          el.discountLabelText.textContent = '折抵金額';
-          el.discountClearBtn.classList.add('hidden');
-        }
-
-        // Row 2 Right: Budget Pill, Progress Bar & External × Clear Button
-        el.budgetFill.classList.remove('warning', 'over');
-        el.budgetStatusText.classList.remove('over');
-        el.grandTotalText.classList.remove('over-budget');
-
-        if (state.budget > 0) {
-          const rawRatio = (netTotal / state.budget) * 100;
-          const pct = Math.round(rawRatio);
-
-          el.budgetPillBtn.classList.remove('is-empty');
-          el.budgetStatusText.classList.remove('hidden');
-          el.budgetClearBtn.classList.remove('hidden');
-          el.budgetTrack.classList.remove('hidden');
-          el.budgetLabelText.textContent = `$${formatIntMoney(netTotal)} / $${formatPriceDisplay(state.budget)}`;
-          el.budgetFill.style.width = `${Math.min(rawRatio, 100)}%`;
-
-          if (netTotal > state.budget) {
-            el.budgetFill.classList.add('over');
-            el.budgetStatusText.textContent = `超$${formatIntMoney(netTotal - state.budget)}`;
-            el.budgetStatusText.classList.add('over');
-            el.grandTotalText.classList.add('over-budget');
-          } else {
-            if (rawRatio >= 80) {
-              el.budgetFill.classList.add('warning');
-            }
-            el.budgetStatusText.textContent = `${pct}%`;
-          }
-        } else {
-          el.budgetPillBtn.classList.add('is-empty');
-          el.budgetStatusText.classList.add('hidden');
-          el.budgetClearBtn.classList.add('hidden');
-          el.budgetTrack.classList.add('hidden');
-          el.budgetLabelText.textContent = '設定預算';
-          el.budgetStatusText.textContent = '';
-          el.budgetFill.style.width = '0%';
+          el.delCheckedBtn.classList.remove('hidden', 'is-confirming');
+          el.delCheckedBtn.textContent = '刪除已勾選';
+          el.delAllBtn.classList.remove('hidden', 'is-confirming');
+          el.delAllBtn.textContent = '刪除全部';
         }
       }
 
       function renderList() {
         if (state.items.length === 0) {
-          el.shoppingList.innerHTML = '';
+          el.shoppingList.innerHTML = '<div class="empty-state">購物車目前是空的，上方輸入即可加入品項</div>';
           return;
         }
 
-        const displayItems = [...state.items];
-        if (state.sortByChecked) {
-          displayItems.sort((a, b) => {
-            if (a.checked === b.checked) return 0;
-            return a.checked ? -1 : 1;
-          });
+        const list = [...state.items];
+        if (state.sortMode === 'price_desc') {
+          list.sort((a, b) => calcItemSubtotal(b) - calcItemSubtotal(a));
+        } else if (state.sortMode === 'price_asc') {
+          list.sort((a, b) => calcItemSubtotal(a) - calcItemSubtotal(b));
         }
 
-        el.shoppingList.innerHTML = displayItems.map(item => {
+        el.shoppingList.innerHTML = list.map(item => {
           const subtotal = calcItemSubtotal(item);
-          const discLabel = DISCOUNT_LABELS[String(item.discount)] || '';
-          const badges = [];
-          if (discLabel) badges.push(discLabel);
-          if (item.dollarOff > 0) badges.push(`-${formatPriceDisplay(item.dollarOff)}`);
+          const discLabel = DISCOUNT_LABELS[item.discount] || '';
+          const tags = [];
+          if (discLabel) tags.push(discLabel);
+          if (item.coupon > 0) tags.push(`-${formatMoney(item.coupon)}`);
 
-          const isConfirmingSingle = pendingDeleteId === item.id;
-
-          const rowClass = [
+          const isSingleConfirm = pendingDeleteId === item.id;
+          const classes = [
             'item-row',
             item.checked ? 'checked' : 'unchecked',
             item.id === editingId ? 'editing-active' : '',
-            confirmAction === 'checked' && item.checked ? 'delete-preview-checked' : '',
-            confirmAction === 'all' ? 'delete-preview-all' : '',
-            isConfirmingSingle ? 'delete-confirm-single' : ''
+            batchConfirm === 'checked' && item.checked ? 'highlight-checked-del' : '',
+            batchConfirm === 'all' ? 'highlight-all-del' : '',
+            isSingleConfirm ? 'highlight-single-del' : ''
           ].filter(Boolean).join(' ');
 
-          const rightControlsHtml = isConfirmingSingle
+          const rightHtml = isSingleConfirm
             ? `
-              <div class="row-confirm-actions">
-                <button type="button" class="row-confirm-btn row-confirm-cancel" data-action="cancel-delete">取消</button>
-                <button type="button" class="row-confirm-btn row-confirm-delete" data-action="confirm-delete">刪除</button>
+              <div class="row-confirm-wrap">
+                <button type="button" class="row-confirm-pill row-confirm-cancel" data-action="cancel-del">取消</button>
+                <button type="button" class="row-confirm-pill row-confirm-delete" data-action="confirm-del">刪除</button>
               </div>
             `
             : `
-              <div class="row-stepper" data-action="stepper">
-                <button
-                  type="button"
-                  class="row-stepper-btn"
-                  data-action="dec"
-                  aria-label="減少數量"
-                  ${item.qty <= 1 ? 'disabled' : ''}
-                >−</button>
-                <span class="row-stepper-qty">${item.qty}</span>
-                <button
-                  type="button"
-                  class="row-stepper-btn"
-                  data-action="inc"
-                  aria-label="增加數量"
-                >+</button>
+              <div class="row-stepper" data-action="noop">
+                <button type="button" class="row-step-btn" data-action="dec" aria-label="減少數量" ${item.qty <= 1 ? 'disabled' : ''}>
+                  <svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                    <path d="M7 1.5L2.5 5L7 8.5V1.5Z" fill="currentColor"></path>
+                  </svg>
+                </button>
+                <span class="row-step-qty">${item.qty}</span>
+                <button type="button" class="row-step-btn" data-action="inc" aria-label="增加數量" ${item.qty >= 20 ? 'disabled' : ''}>
+                  <svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                    <path d="M3 1.5L7.5 5L3 8.5V1.5Z" fill="currentColor"></path>
+                  </svg>
+                </button>
               </div>
 
-              <span class="item-subtotal" data-action="edit">$${formatIntMoney(subtotal)}</span>
+              <span class="item-subtotal" data-action="edit">$${formatMoney(subtotal)}</span>
 
-              <button
-                type="button"
-                class="row-delete-btn"
-                data-action="request-delete"
-                aria-label="刪除 ${escapeHtml(item.name)}"
-                title="刪除"
-              >
+              <button type="button" class="row-trash-btn" data-action="ask-del" aria-label="刪除 ${escapeHtml(item.name)}">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M3 6h18"/>
-                  <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/>
-                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
-                  <line x1="10" y1="11" x2="10" y2="17"/>
-                  <line x1="14" y1="11" x2="14" y2="17"/>
+                  <path d="M3 6h18"></path>
+                  <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"></path>
+                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                  <line x1="10" y1="11" x2="10" y2="17"></line>
+                  <line x1="14" y1="11" x2="14" y2="17"></line>
                 </svg>
               </button>
             `;
 
           return `
-            <article class="${rowClass}" data-id="${escapeHtml(item.id)}">
-              <button
-                type="button"
-                class="checkbox-btn"
-                data-action="toggle"
-                aria-label="${item.checked ? '取消勾選' : '勾選'} ${escapeHtml(item.name)}"
-                aria-pressed="${item.checked}"
-              >
-                <span class="checkbox-visual">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#3A4856" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+            <article class="${classes}" data-id="${escapeHtml(item.id)}">
+              <button type="button" class="row-check-btn" data-action="toggle" aria-label="勾選 ${escapeHtml(item.name)}">
+                <span class="checkbox-box">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="20 6 9 17 4 12"></polyline>
                   </svg>
                 </span>
@@ -2250,10 +1748,10 @@
 
               <div class="item-info" data-action="edit">
                 <span class="item-name">${escapeHtml(item.name)}</span>
-                ${badges.map(b => `<span class="item-badge">${escapeHtml(b)}</span>`).join('')}
+                ${tags.map(t => `<span class="item-tag">${escapeHtml(t)}</span>`).join('')}
               </div>
 
-              ${rightControlsHtml}
+              ${rightHtml}
             </article>
           `;
         }).join('');
@@ -2263,191 +1761,203 @@
          Event Bindings
          ========================================= */
       function bindEvents() {
-        el.itemForm.addEventListener('submit', handleFormSubmit);
-
-        // Enable auto-select on focus for all text/numeric inputs
+        // Auto-select on all text/numeric inputs
         [
           el.itemNameInput,
           el.itemPriceInput,
-          el.itemQtyInput,
           el.itemCouponInput,
           el.discountInlineInput,
           el.budgetInlineInput
-        ].forEach(enableAutoSelect);
+        ].forEach(bindAutoSelect);
 
-        // Row 2 Left: Discount Pill & Inline Editor
+        // Input sanitization
+        [el.itemPriceInput, el.itemCouponInput].forEach(inp => {
+          inp.addEventListener('input', (e) => {
+            const clean = sanitizeDecimal(e.target.value);
+            if (e.target.value !== clean) e.target.value = clean;
+          });
+        });
+
+        [el.discountInlineInput, el.budgetInlineInput].forEach(inp => {
+          inp.addEventListener('input', (e) => {
+            const clean = sanitizeInt(e.target.value);
+            if (e.target.value !== clean) e.target.value = clean;
+          });
+        });
+
+        // Row 2 Left: Discount Capsule & In-Place Input
         el.discountPillBtn.addEventListener('click', (e) => {
           e.stopPropagation();
-          resetSingleDeleteConfirm(true);
-          openInlineBarEditor('discount');
+          clearSingleConfirm(true);
+          openDiscountEditor();
         });
 
         el.discountClearBtn.addEventListener('click', (e) => {
           e.stopPropagation();
           state.cartDiscount = 0;
           saveState();
-          renderSummaryAndBudget();
-        });
-
-        el.discountPresetBtns.forEach(btn => {
-          const applyPreset = (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            const val = Number(btn.dataset.discountPreset);
-            commitAndCloseInlineBarEditor(val);
-          };
-          btn.addEventListener('pointerdown', applyPreset);
-          btn.addEventListener('mousedown', applyPreset);
-        });
-
-        el.discountInlineInput.addEventListener('input', (e) => {
-          const clean = sanitizeDecimalInput(e.target.value);
-          if (e.target.value !== clean) e.target.value = clean;
-        });
-
-        el.discountInlineInput.addEventListener('click', () => {
-          selectAllInInput(el.discountInlineInput);
+          renderDashboard();
         });
 
         el.discountInlineInput.addEventListener('keydown', (e) => {
           if (e.key === 'Enter') {
             e.preventDefault();
-            commitAndCloseInlineBarEditor();
+            closeDiscountEditor(false);
           } else if (e.key === 'Escape') {
             e.preventDefault();
-            commitAndCloseInlineBarEditor(state.cartDiscount);
+            closeDiscountEditor(true);
           }
         });
 
         el.discountInlineInput.addEventListener('blur', () => {
-          if (activeBarEditor === 'discount') {
-            commitAndCloseInlineBarEditor();
-          }
+          if (isEditingDiscount) closeDiscountEditor(false);
         });
 
-        // Row 2 Right: Budget Pill & Inline Editor
+        // Row 2 Right: Budget Capsule & Inline Editor
         el.budgetPillBtn.addEventListener('click', (e) => {
           e.stopPropagation();
-          resetSingleDeleteConfirm(true);
-          openInlineBarEditor('budget');
+          clearSingleConfirm(true);
+          openBudgetEditor();
         });
 
         el.budgetClearBtn.addEventListener('click', (e) => {
           e.stopPropagation();
           state.budget = 0;
           saveState();
-          renderSummaryAndBudget();
+          renderDashboard();
         });
 
         el.budgetPresetBtns.forEach(btn => {
-          const applyPreset = (e) => {
+          const pick = (e) => {
             e.preventDefault();
             e.stopPropagation();
-            const val = Number(btn.dataset.budgetPreset);
-            commitAndCloseInlineBarEditor(val);
+            closeBudgetEditor(Number(btn.dataset.preset), false);
           };
-          btn.addEventListener('pointerdown', applyPreset);
-          btn.addEventListener('mousedown', applyPreset);
-        });
-
-        el.budgetInlineInput.addEventListener('input', (e) => {
-          const clean = sanitizeDecimalInput(e.target.value);
-          if (e.target.value !== clean) e.target.value = clean;
-        });
-
-        el.budgetInlineInput.addEventListener('click', () => {
-          selectAllInInput(el.budgetInlineInput);
+          btn.addEventListener('pointerdown', pick);
+          btn.addEventListener('mousedown', pick);
         });
 
         el.budgetInlineInput.addEventListener('keydown', (e) => {
           if (e.key === 'Enter') {
             e.preventDefault();
-            commitAndCloseInlineBarEditor();
+            closeBudgetEditor(undefined, false);
           } else if (e.key === 'Escape') {
             e.preventDefault();
-            commitAndCloseInlineBarEditor(state.budget);
+            closeBudgetEditor(undefined, true);
           }
         });
 
         el.budgetInlineInput.addEventListener('blur', () => {
-          if (activeBarEditor === 'budget') {
-            commitAndCloseInlineBarEditor();
-          }
+          if (isEditingBudget) closeBudgetEditor(undefined, false);
         });
 
-        // History Autocomplete
-        el.itemNameInput.addEventListener('input', renderAutocomplete);
-        el.itemNameInput.addEventListener('focus', renderAutocomplete);
+        // Form Quantity Controls
+        el.formQtyDec.addEventListener('click', () => setFormQty(formQty - 1));
+        el.formQtyInc.addEventListener('click', () => setFormQty(formQty + 1));
+        el.formQtySelect.addEventListener('change', () => setFormQty(el.formQtySelect.value));
 
-        el.autocompleteDropdown.addEventListener('click', (e) => {
-          const opt = e.target.closest('.autocomplete-item');
-          if (!opt) return;
-          el.itemNameInput.value = opt.dataset.name || '';
-          el.itemPriceInput.value = opt.dataset.price || '';
-          closeAutocomplete();
-        });
+        // Form Submit (Add / Update)
+        el.itemForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = el.itemNameInput.value.trim();
+          const price = parseFloat(sanitizeDecimal(el.itemPriceInput.value));
+          const discount = el.itemDiscountSelect.value || '1';
+          const couponVal = parseFloat(sanitizeDecimal(el.itemCouponInput.value));
+          const coupon = (!isNaN(couponVal) && couponVal > 0) ? Math.round(couponVal) : 0;
 
-        // Global outside-click cancellation
-        document.addEventListener('click', (e) => {
-          if (!el.inputArea.contains(e.target)) {
-            closeAutocomplete();
+          if (!name) {
+            el.itemNameInput.focus();
+            return;
           }
-          if (activeBarEditor === 'discount' && !el.discountInlineEditor.contains(e.target)) {
-            commitAndCloseInlineBarEditor();
-          } else if (activeBarEditor === 'budget' && !el.budgetInlineEditor.contains(e.target)) {
-            commitAndCloseInlineBarEditor();
+          if (isNaN(price) || price < 0) {
+            el.itemPriceInput.focus();
+            return;
           }
-          if (confirmAction === 'checked' && !el.clearCheckedBtn.contains(e.target)) {
-            resetInlineConfirm(true);
-          } else if (confirmAction === 'all' && !el.clearAllBtn.contains(e.target)) {
-            resetInlineConfirm(true);
-          }
-          if (pendingDeleteId) {
-            const activeRow = e.target.closest('.item-row');
-            if (!activeRow || activeRow.dataset.id !== pendingDeleteId) {
-              resetSingleDeleteConfirm(true);
+
+          clearBatchConfirm(false);
+          pendingDeleteId = null;
+
+          if (editingId) {
+            const target = state.items.find(i => i.id === editingId);
+            if (target) {
+              target.name = name;
+              target.price = price;
+              target.qty = formQty;
+              target.discount = discount;
+              target.coupon = coupon;
             }
+          } else {
+            state.items.push({
+              id: generateId(),
+              name: name,
+              price: price,
+              qty: formQty,
+              discount: discount,
+              coupon: coupon,
+              checked: true
+            });
+          }
+
+          saveState();
+          resetForm();
+        });
+
+        el.cancelEditBtn.addEventListener('click', resetForm);
+
+        // Toolbar Actions
+        el.masterCheckBtn.addEventListener('click', () => {
+          if (state.items.length === 0) return;
+          clearBatchConfirm(false);
+          pendingDeleteId = null;
+          const allChecked = state.items.every(i => i.checked);
+          state.items.forEach(i => { i.checked = !allChecked; });
+          saveState();
+          renderAll();
+        });
+
+        el.sortToggleBtn.addEventListener('click', () => {
+          clearBatchConfirm(false);
+          pendingDeleteId = null;
+          const idx = SORT_MODES.indexOf(state.sortMode);
+          state.sortMode = SORT_MODES[(idx + 1) % SORT_MODES.length];
+          saveState();
+          renderToolbar();
+          renderList();
+        });
+
+        el.delCheckedBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const checkedCount = state.items.filter(i => i.checked).length;
+          if (checkedCount === 0) return;
+
+          if (batchConfirm === 'checked') {
+            state.items = state.items.filter(i => !i.checked);
+            if (editingId && !state.items.some(i => i.id === editingId)) {
+              resetForm();
+            }
+            clearBatchConfirm(false);
+            saveState();
+            renderAll();
+          } else {
+            startBatchConfirm('checked');
           }
         });
 
-        // Decimal Sanitization
-        [el.itemPriceInput, el.itemCouponInput].forEach(input => {
-          input.addEventListener('input', (e) => {
-            const clean = sanitizeDecimalInput(e.target.value);
-            if (e.target.value !== clean) e.target.value = clean;
-          });
-        });
+        el.delAllBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (state.items.length === 0) return;
 
-        // Compound Qty Control Events
-        el.itemQtyInput.addEventListener('input', (e) => {
-          const clean = sanitizeIntInput(e.target.value);
-          if (e.target.value !== clean) e.target.value = clean;
-          const num = parseInt(clean, 10);
-          if (!isNaN(num) && num >= 1 && num <= 20) {
-            el.itemQtySelect.value = String(num);
+          if (batchConfirm === 'all') {
+            state.items = [];
+            state.cartDiscount = 0;
+            if (editingId) resetForm();
+            clearBatchConfirm(false);
+            saveState();
+            renderAll();
+          } else {
+            startBatchConfirm('all');
           }
-          el.qtyDecBtn.disabled = getQtyValue() <= 1;
         });
-
-        el.itemQtyInput.addEventListener('blur', () => {
-          setQtyValue(getQtyValue());
-        });
-
-        el.itemQtySelect.addEventListener('change', () => {
-          setQtyValue(el.itemQtySelect.value);
-        });
-
-        el.qtyDecBtn.addEventListener('click', () => {
-          const current = getQtyValue();
-          if (current > 1) setQtyValue(current - 1);
-        });
-
-        el.qtyIncBtn.addEventListener('click', () => {
-          setQtyValue(getQtyValue() + 1);
-        });
-
-        // Cancel Edit
-        el.cancelEditBtn.addEventListener('click', resetFormToDefault);
 
         // Shopping List Delegation
         el.shoppingList.addEventListener('click', (e) => {
@@ -2462,7 +1972,7 @@
 
           if (action === 'toggle') {
             e.stopPropagation();
-            resetInlineConfirm(false);
+            clearBatchConfirm(false);
             pendingDeleteId = null;
             item.checked = !item.checked;
             saveState();
@@ -2473,10 +1983,10 @@
           if (action === 'dec') {
             e.stopPropagation();
             if (item.qty > 1) {
-              resetInlineConfirm(false);
+              clearBatchConfirm(false);
               pendingDeleteId = null;
               item.qty -= 1;
-              if (editingId === item.id) setQtyValue(item.qty);
+              if (editingId === id) setFormQty(item.qty);
               saveState();
               renderAll();
             }
@@ -2485,130 +1995,90 @@
 
           if (action === 'inc') {
             e.stopPropagation();
-            resetInlineConfirm(false);
-            pendingDeleteId = null;
-            item.qty += 1;
-            if (editingId === item.id) setQtyValue(item.qty);
-            saveState();
-            renderAll();
+            if (item.qty < 20) {
+              clearBatchConfirm(false);
+              pendingDeleteId = null;
+              item.qty += 1;
+              if (editingId === id) setFormQty(item.qty);
+              saveState();
+              renderAll();
+            }
             return;
           }
 
-          if (action === 'stepper') {
+          if (action === 'noop') {
             e.stopPropagation();
             return;
           }
 
-          if (action === 'request-delete') {
+          if (action === 'ask-del') {
             e.stopPropagation();
-            resetInlineConfirm(false);
+            clearBatchConfirm(false);
             pendingDeleteId = id;
             renderToolbar();
             renderList();
             return;
           }
 
-          if (action === 'cancel-delete') {
+          if (action === 'cancel-del') {
             e.stopPropagation();
-            resetSingleDeleteConfirm(true);
+            clearSingleConfirm(true);
             return;
           }
 
-          if (action === 'confirm-delete') {
+          if (action === 'confirm-del') {
             e.stopPropagation();
             if (row.classList.contains('removing')) return;
-            resetInlineConfirm(false);
+            clearBatchConfirm(false);
             pendingDeleteId = null;
-            const removedName = item.name;
             row.classList.add('removing');
             setTimeout(() => {
               state.items = state.items.filter(i => i.id !== id);
-              if (editingId === id) {
-                resetFormToDefault();
-              }
+              if (editingId === id) resetForm();
               saveState();
               renderAll();
-              showToast(`已刪除「${removedName}」`);
             }, 220);
             return;
           }
 
-          resetInlineConfirm(false);
           if (pendingDeleteId === id) return;
-          pendingDeleteId = null;
           enterEditMode(id);
         });
 
-        // Toolbar Actions
-        el.masterSelectBtn.addEventListener('click', () => {
-          if (state.items.length === 0) return;
-          resetInlineConfirm(false);
-          pendingDeleteId = null;
-          const allChecked = state.items.every(i => i.checked);
-          const nextChecked = !allChecked;
-          state.items.forEach(item => { item.checked = nextChecked; });
-          saveState();
-          renderAll();
-          showToast(nextChecked ? '已全選' : '已取消全部勾選');
-        });
-
-        el.sortToggleBtn.addEventListener('click', () => {
-          resetInlineConfirm(false);
-          pendingDeleteId = null;
-          state.sortByChecked = !state.sortByChecked;
-          saveState();
-          renderAll();
-        });
-
-        el.clearCheckedBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const checkedCount = state.items.filter(i => i.checked).length;
-          if (checkedCount === 0) return;
-
-          if (confirmAction === 'checked') {
-            state.items = state.items.filter(i => !i.checked);
-            if (editingId && !state.items.some(i => i.id === editingId)) {
-              resetFormToDefault();
+        // Global Outside Click
+        document.addEventListener('click', (e) => {
+          if (isEditingDiscount && !el.discountGroup.contains(e.target)) {
+            closeDiscountEditor(false);
+          }
+          if (isEditingBudget && !el.budgetInlineEditor.contains(e.target)) {
+            closeBudgetEditor(undefined, false);
+          }
+          if (batchConfirm === 'checked' && !el.delCheckedBtn.contains(e.target)) {
+            clearBatchConfirm(true);
+          } else if (batchConfirm === 'all' && !el.delAllBtn.contains(e.target)) {
+            clearBatchConfirm(true);
+          }
+          if (pendingDeleteId) {
+            const clickedRow = e.target.closest('.item-row');
+            if (!clickedRow || clickedRow.dataset.id !== pendingDeleteId) {
+              clearSingleConfirm(true);
             }
-            resetInlineConfirm(false);
-            saveState();
-            renderAll();
-            showToast(`已刪除 ${checkedCount} 項`);
-          } else {
-            enterInlineConfirm('checked');
           }
         });
 
-        el.clearAllBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          if (state.items.length === 0) return;
-
-          if (confirmAction === 'all') {
-            state.items = [];
-            state.cartDiscount = 0;
-            if (editingId) resetFormToDefault();
-            resetInlineConfirm(false);
-            saveState();
-            renderAll();
-            showToast('已刪除全部');
-          } else {
-            enterInlineConfirm('all');
-          }
-        });
-
-        // Keep content top padding synced with fixed header height
+        // Sync top offset with ResizeObserver
         window.addEventListener('resize', syncTopOffset);
-        if (typeof ResizeObserver !== 'undefined' && el.stickyTop) {
+        if (typeof ResizeObserver !== 'undefined' && el.fixedDashboard) {
           const ro = new ResizeObserver(syncTopOffset);
-          ro.observe(el.stickyTop);
+          ro.observe(el.fixedDashboard);
         }
       }
 
       /* =========================================
-         Initialize Application
+         Initialize
          ========================================= */
       function init() {
-        populateQtySelect();
+        initQtySelect();
         loadState();
         bindEvents();
         renderAll();
