@@ -33,7 +33,7 @@
       --primary-text: #3A4856;
       --primary-border: #9EB3C4;
 
-      /* Add Button (Soft Light Warm Grey-Brown) */
+      /* Add Button (Soft Light Warm Taupe) */
       --add-bg: #DDD6CC;
       --add-bg-active: #CFC7BB;
       --add-text: #4A4640;
@@ -63,7 +63,7 @@
       /* Warning (>= 80% Budget) */
       --warning-accent: #CEB389;
 
-      /* Dark Warm-Grey Bar */
+      /* Dark Warm-Taupe Control Bar */
       --bar-dark-bg: #5C5954;
       --bar-dark-border: #4E4B47;
 
@@ -188,7 +188,7 @@
       color: var(--danger-text);
     }
 
-    /* Row 2: Full-Width Dark Warm-Grey Bar (折抵 | 預算) */
+    /* Row 2: Full-Width Dark Warm-Taupe Bar (折抵金額 | 設定預算) */
     .control-bar {
       width: 100%;
       background-color: var(--bar-dark-bg);
@@ -200,120 +200,35 @@
     .control-bar-inner {
       max-width: 560px;
       margin: 0 auto;
-      height: 46px;
+      height: 48px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
 
-    /* Left: 折抵 Capsule */
-    .deduct-capsule {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      height: 34px;
-      padding: 0 5px 0 11px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background-color: var(--bg-card);
-      color: var(--text-primary);
-      font-size: 12.5px;
-      font-weight: 600;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: border-color 0.15s, background-color 0.15s;
-    }
-
-    .deduct-capsule.hidden {
-      display: none;
-    }
-
-    .deduct-capsule:focus-within {
-      border-color: var(--border-focus);
-    }
-
-    .deduct-capsule.active {
-      background-color: #F5E3E3;
-      border-color: var(--danger-border);
-      color: var(--danger-text);
-    }
-
-    .deduct-label {
-      color: var(--text-secondary);
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .deduct-capsule.active .deduct-label {
-      color: var(--danger-text);
-    }
-
-    .deduct-input {
-      width: 46px;
-      border: none;
-      background: transparent;
-      color: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      font-family: inherit;
-      font-variant-numeric: tabular-nums;
-      text-align: right;
-      outline: none;
-      padding: 0;
-    }
-
-    .deduct-input::placeholder {
-      color: #B9B4AD;
-      font-weight: 500;
-    }
-
-    .deduct-clear {
-      width: 22px;
-      height: 22px;
-      border: none;
-      border-radius: 50%;
-      background-color: rgba(142, 139, 134, 0.16);
-      color: var(--text-secondary);
-      font-size: 14px;
-      line-height: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      padding: 0;
-      flex-shrink: 0;
-      transition: transform 0.12s, background-color 0.14s, color 0.14s;
-    }
-
-    .deduct-capsule.active .deduct-clear {
-      background-color: rgba(126, 79, 79, 0.15);
-      color: var(--danger-text);
-    }
-
-    .deduct-clear:active {
-      transform: scale(0.9);
-    }
-
-    /* Right: Budget Display Controls */
-    .budget-controls {
+    /* Shared Symmetric Capsule Controls (Left: Discount, Right: Budget) */
+    .bar-control-group {
       display: flex;
       align-items: center;
-      justify-content: flex-end;
       gap: 6px;
       min-width: 0;
     }
 
-    .budget-controls.hidden {
+    .bar-control-group.right {
+      justify-content: flex-end;
+    }
+
+    .bar-control-group.hidden {
       display: none;
     }
 
-    .budget-pill {
+    .bar-capsule {
       display: flex;
       flex-direction: column;
       justify-content: center;
       gap: 3px;
-      height: 34px;
+      min-height: 36px;
       min-width: 96px;
       max-width: 215px;
       padding: 4px 12px;
@@ -323,18 +238,24 @@
       color: var(--text-primary);
       font-family: inherit;
       cursor: pointer;
-      transition: background-color 0.15s;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
     }
 
-    .budget-pill:active {
+    .bar-capsule:active {
       background-color: var(--neutral-bg);
     }
 
-    .budget-pill.is-empty {
+    .bar-capsule.is-empty {
       align-items: center;
     }
 
-    .budget-pill-top {
+    .bar-capsule.is-discount-active {
+      background-color: #F5E3E3;
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .bar-capsule-top {
       width: 100%;
       display: flex;
       align-items: center;
@@ -347,13 +268,14 @@
       line-height: 1.15;
     }
 
-    .budget-pill.is-empty .budget-pill-top {
+    .bar-capsule.is-empty .bar-capsule-top,
+    .bar-capsule.is-discount-active .bar-capsule-top {
       justify-content: center;
       gap: 0;
     }
 
-    .budget-pill-label {
-      color: var(--text-primary);
+    .bar-capsule-label {
+      color: inherit;
       overflow: hidden;
       text-overflow: ellipsis;
     }
@@ -400,7 +322,7 @@
       background-color: var(--danger-accent);
     }
 
-    .budget-clear-btn {
+    .bar-clear-btn {
       width: 28px;
       height: 28px;
       border-radius: 50%;
@@ -418,18 +340,18 @@
       transition: background-color 0.14s, color 0.14s, border-color 0.14s;
     }
 
-    .budget-clear-btn:active {
+    .bar-clear-btn:active {
       background-color: var(--danger-bg);
       border-color: var(--danger-border);
       color: var(--danger-text);
     }
 
-    .budget-clear-btn.hidden {
+    .bar-clear-btn.hidden {
       display: none;
     }
 
-    /* Inline Budget Editor inside Row 2 (4 Quick Capsules + Custom Numeric Input) */
-    .budget-inline-editor {
+    /* Inline Editors inside Row 2 (Discount & Budget) */
+    .bar-inline-editor {
       width: 100%;
       display: flex;
       align-items: center;
@@ -437,18 +359,18 @@
       gap: 6px;
     }
 
-    .budget-inline-editor.hidden {
+    .bar-inline-editor.hidden {
       display: none;
     }
 
-    .budget-preset-group {
+    .bar-preset-group {
       display: inline-flex;
       align-items: center;
       gap: 5px;
       flex-shrink: 0;
     }
 
-    .budget-preset-pill {
+    .bar-preset-pill {
       height: 32px;
       padding: 0 10px;
       border-radius: 999px;
@@ -464,17 +386,23 @@
       transition: background-color 0.14s, border-color 0.14s, color 0.14s;
     }
 
-    .budget-preset-pill:active {
+    .bar-preset-pill:active {
       background-color: var(--neutral-bg);
     }
 
-    .budget-preset-pill.active {
+    .bar-preset-pill.active {
       background-color: var(--primary-bg);
       border-color: var(--primary-border);
       color: var(--primary-text);
     }
 
-    .budget-inline-input {
+    .bar-preset-pill.active-discount {
+      background-color: #F5E3E3;
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .bar-inline-input {
       flex: 1;
       min-width: 68px;
       max-width: 112px;
@@ -492,7 +420,7 @@
       outline: none;
     }
 
-    .budget-inline-input::placeholder {
+    .bar-inline-input::placeholder {
       color: #B4AFA8;
       font-weight: 500;
     }
@@ -503,7 +431,7 @@
     .app-container {
       max-width: 560px;
       margin: 0 auto;
-      padding: 112px 14px 16px;
+      padding: 114px 14px 16px;
     }
 
     /* =========================================
@@ -1260,21 +1188,14 @@
       .header-total {
         font-size: 18px;
       }
-      .deduct-capsule {
-        padding: 0 4px 0 9px;
-      }
-      .deduct-input {
-        width: 38px;
-        font-size: 13px;
-      }
-      .budget-preset-group {
+      .bar-preset-group {
         gap: 4px;
       }
-      .budget-preset-pill {
+      .bar-preset-pill {
         padding: 0 7px;
         font-size: 11.5px;
       }
-      .budget-inline-input {
+      .bar-inline-input {
         min-width: 58px;
         padding: 0 8px;
         font-size: 13px;
@@ -1314,56 +1235,65 @@
       </div>
     </header>
 
-    <!-- Row 2: Full-Width Dark Warm-Grey Control Bar (折抵 | 預算) -->
+    <!-- Row 2: Full-Width Dark Warm-Taupe Control Bar (折抵金額 | 設定預算) -->
     <section class="control-bar" aria-label="折抵與預算列">
       <div class="control-bar-inner">
-        <!-- Left: 折抵 Capsule -->
-        <div id="deductCapsule" class="deduct-capsule">
-          <label for="cartDiscountInput" class="deduct-label">折抵</label>
-          <input
-            type="text"
-            id="cartDiscountInput"
-            class="deduct-input"
-            inputmode="decimal"
-            placeholder="0"
-            autocomplete="off"
-            aria-label="滿額折抵金額"
-          >
-          <button
-            type="button"
-            id="clearCartDiscountBtn"
-            class="deduct-clear"
-            aria-label="清除滿額折抵"
-            title="清除滿額折抵"
-          >×</button>
+        <!-- Left: Symmetric Discount Pill + External One-Click Clear -->
+        <div id="discountControls" class="bar-control-group">
+          <button type="button" id="discountPillBtn" class="bar-capsule is-empty" aria-label="設定折抵金額">
+            <div class="bar-capsule-top">
+              <span id="discountLabelText" class="bar-capsule-label">折抵金額</span>
+            </div>
+          </button>
+          <button type="button" id="discountClearBtn" class="bar-clear-btn hidden" aria-label="清除折抵金額" title="清除折抵金額">×</button>
         </div>
 
-        <!-- Right: Default Budget Pill + One-Click Clear -->
-        <div id="budgetControls" class="budget-controls">
-          <button type="button" id="budgetPillBtn" class="budget-pill is-empty" aria-label="設定採買預算">
-            <div class="budget-pill-top">
-              <span id="budgetLabelText" class="budget-pill-label">設定預算</span>
+        <!-- Right: Symmetric Budget Pill + External One-Click Clear -->
+        <div id="budgetControls" class="bar-control-group right">
+          <button type="button" id="budgetPillBtn" class="bar-capsule is-empty" aria-label="設定採買預算">
+            <div class="bar-capsule-top">
+              <span id="budgetLabelText" class="bar-capsule-label">設定預算</span>
               <span id="budgetStatusText" class="budget-pill-status hidden"></span>
             </div>
             <div id="budgetTrack" class="budget-track hidden">
               <div id="budgetFill" class="budget-fill"></div>
             </div>
           </button>
-          <button type="button" id="budgetClearBtn" class="budget-clear-btn hidden" aria-label="清除預算" title="清除預算">×</button>
+          <button type="button" id="budgetClearBtn" class="bar-clear-btn hidden" aria-label="清除預算" title="清除預算">×</button>
+        </div>
+
+        <!-- Inline Discount Editor (Replaces Row 2 Contents When Active) -->
+        <div id="discountInlineEditor" class="bar-inline-editor hidden" aria-label="快速設定折抵金額">
+          <div class="bar-preset-group">
+            <button type="button" class="bar-preset-pill discount-preset-pill" data-discount-preset="50">50</button>
+            <button type="button" class="bar-preset-pill discount-preset-pill" data-discount-preset="100">100</button>
+            <button type="button" class="bar-preset-pill discount-preset-pill" data-discount-preset="200">200</button>
+            <button type="button" class="bar-preset-pill discount-preset-pill" data-discount-preset="500">500</button>
+          </div>
+          <input
+            type="text"
+            id="discountInlineInput"
+            class="bar-inline-input"
+            inputmode="decimal"
+            placeholder="自訂"
+            autocomplete="off"
+            enterkeyhint="done"
+            aria-label="自訂折抵金額"
+          >
         </div>
 
         <!-- Inline Budget Editor (Replaces Row 2 Contents When Active) -->
-        <div id="budgetInlineEditor" class="budget-inline-editor hidden" aria-label="快速設定預算">
-          <div class="budget-preset-group">
-            <button type="button" class="budget-preset-pill" data-budget-preset="500">500</button>
-            <button type="button" class="budget-preset-pill" data-budget-preset="1000">1000</button>
-            <button type="button" class="budget-preset-pill" data-budget-preset="2000">2000</button>
-            <button type="button" class="budget-preset-pill" data-budget-preset="3000">3000</button>
+        <div id="budgetInlineEditor" class="bar-inline-editor hidden" aria-label="快速設定預算">
+          <div class="bar-preset-group">
+            <button type="button" class="bar-preset-pill budget-preset-pill" data-budget-preset="500">500</button>
+            <button type="button" class="bar-preset-pill budget-preset-pill" data-budget-preset="1000">1000</button>
+            <button type="button" class="bar-preset-pill budget-preset-pill" data-budget-preset="2000">2000</button>
+            <button type="button" class="bar-preset-pill budget-preset-pill" data-budget-preset="3000">3000</button>
           </div>
           <input
             type="text"
             id="budgetInlineInput"
-            class="budget-inline-input"
+            class="bar-inline-input"
             inputmode="decimal"
             placeholder="自訂"
             autocomplete="off"
@@ -1548,8 +1478,8 @@
 
       let editingId = null;
       let pendingDeleteId = null;
-      let isEditingBudget = false;
-      let confirmAction = null; // null | 'checked' | 'all'
+      let activeBarEditor = null; // null | 'discount' | 'budget'
+      let confirmAction = null;   // null | 'checked' | 'all'
       let confirmTimer = null;
       let toastTimer = null;
 
@@ -1564,9 +1494,13 @@
         headerCountText: document.getElementById('headerCountText'),
         grandTotalText: document.getElementById('grandTotalText'),
 
-        deductCapsule: document.getElementById('deductCapsule'),
-        cartDiscountInput: document.getElementById('cartDiscountInput'),
-        clearCartDiscountBtn: document.getElementById('clearCartDiscountBtn'),
+        discountControls: document.getElementById('discountControls'),
+        discountPillBtn: document.getElementById('discountPillBtn'),
+        discountClearBtn: document.getElementById('discountClearBtn'),
+        discountLabelText: document.getElementById('discountLabelText'),
+        discountInlineEditor: document.getElementById('discountInlineEditor'),
+        discountInlineInput: document.getElementById('discountInlineInput'),
+        discountPresetBtns: document.querySelectorAll('.discount-preset-pill'),
 
         budgetControls: document.getElementById('budgetControls'),
         budgetPillBtn: document.getElementById('budgetPillBtn'),
@@ -1575,7 +1509,6 @@
         budgetStatusText: document.getElementById('budgetStatusText'),
         budgetTrack: document.getElementById('budgetTrack'),
         budgetFill: document.getElementById('budgetFill'),
-
         budgetInlineEditor: document.getElementById('budgetInlineEditor'),
         budgetInlineInput: document.getElementById('budgetInlineInput'),
         budgetPresetBtns: document.querySelectorAll('.budget-preset-pill'),
@@ -1794,7 +1727,7 @@
           const storedDiscount = parsed.cartDiscount !== undefined
             ? parsed.cartDiscount
             : parsed.flatDiscount;
-          state.cartDiscount = Number(storedDiscount) > 0 ? Number(storedDiscount) : 0;
+          state.cartDiscount = Number(storedDiscount) > 0 ? Math.round(Number(storedDiscount) * 100) / 100 : 0;
 
           state.sortByChecked = Boolean(
             parsed.sortByChecked !== undefined ? parsed.sortByChecked : parsed.sinkUnchecked
@@ -1831,59 +1764,96 @@
       }
 
       /* =========================================
-         Inline Budget Editor inside Row 2 (No Modal, No Toast)
+         Inline Row 2 Editors: Discount & Budget (Silent, No Modal)
          ========================================= */
-      function updateBudgetPresetHighlights() {
+      function updateBarPresetHighlights() {
+        el.discountPresetBtns.forEach(btn => {
+          const val = Number(btn.dataset.discountPreset);
+          btn.classList.toggle('active-discount', state.cartDiscount > 0 && state.cartDiscount === val);
+        });
         el.budgetPresetBtns.forEach(btn => {
-          const presetVal = Number(btn.dataset.budgetPreset);
-          btn.classList.toggle('active', state.budget > 0 && state.budget === presetVal);
+          const val = Number(btn.dataset.budgetPreset);
+          btn.classList.toggle('active', state.budget > 0 && state.budget === val);
         });
       }
 
-      function openInlineBudgetEditor() {
-        if (isEditingBudget) return;
-        isEditingBudget = true;
+      function openInlineBarEditor(type) {
+        if (activeBarEditor === type) return;
+        if (activeBarEditor) {
+          commitAndCloseInlineBarEditor();
+        }
 
-        el.budgetInlineInput.value = state.budget > 0 ? String(state.budget) : '';
-        updateBudgetPresetHighlights();
+        activeBarEditor = type;
+        updateBarPresetHighlights();
 
-        el.deductCapsule.classList.add('hidden');
+        el.discountControls.classList.add('hidden');
         el.budgetControls.classList.add('hidden');
-        el.budgetInlineEditor.classList.remove('hidden');
-        syncTopOffset();
 
-        // Synchronously focus inside tap handler so iOS Safari opens numeric keyboard immediately
-        el.budgetInlineInput.focus();
-        selectAllInInput(el.budgetInlineInput);
-        setTimeout(() => {
-          if (document.activeElement === el.budgetInlineInput) {
-            selectAllInInput(el.budgetInlineInput);
-          }
-        }, 30);
+        if (type === 'discount') {
+          el.discountInlineInput.value = state.cartDiscount > 0 ? String(state.cartDiscount) : '';
+          el.budgetInlineEditor.classList.add('hidden');
+          el.discountInlineEditor.classList.remove('hidden');
+          syncTopOffset();
+
+          el.discountInlineInput.focus();
+          selectAllInInput(el.discountInlineInput);
+          setTimeout(() => {
+            if (document.activeElement === el.discountInlineInput) {
+              selectAllInInput(el.discountInlineInput);
+            }
+          }, 30);
+        } else if (type === 'budget') {
+          el.budgetInlineInput.value = state.budget > 0 ? String(state.budget) : '';
+          el.discountInlineEditor.classList.add('hidden');
+          el.budgetInlineEditor.classList.remove('hidden');
+          syncTopOffset();
+
+          el.budgetInlineInput.focus();
+          selectAllInInput(el.budgetInlineInput);
+          setTimeout(() => {
+            if (document.activeElement === el.budgetInlineInput) {
+              selectAllInInput(el.budgetInlineInput);
+            }
+          }, 30);
+        }
       }
 
-      function commitAndCloseInlineBudget(explicitValue) {
-        if (!isEditingBudget) return;
-        isEditingBudget = false;
+      function commitAndCloseInlineBarEditor(explicitValue) {
+        if (!activeBarEditor) return;
+        const closingType = activeBarEditor;
+        activeBarEditor = null;
 
-        let nextBudget = 0;
-        if (typeof explicitValue === 'number') {
-          nextBudget = explicitValue > 0 ? Math.round(explicitValue * 100) / 100 : 0;
-        } else {
-          const parsed = parseFloat(sanitizeDecimalInput(el.budgetInlineInput.value));
-          nextBudget = (!isNaN(parsed) && parsed > 0) ? Math.round(parsed * 100) / 100 : 0;
+        if (closingType === 'discount') {
+          let nextDiscount = 0;
+          if (typeof explicitValue === 'number') {
+            nextDiscount = explicitValue > 0 ? Math.round(explicitValue * 100) / 100 : 0;
+          } else {
+            const parsed = parseFloat(sanitizeDecimalInput(el.discountInlineInput.value));
+            nextDiscount = (!isNaN(parsed) && parsed > 0) ? Math.round(parsed * 100) / 100 : 0;
+          }
+          state.cartDiscount = nextDiscount;
+          el.discountInlineEditor.classList.add('hidden');
+          if (document.activeElement === el.discountInlineInput) {
+            el.discountInlineInput.blur();
+          }
+        } else if (closingType === 'budget') {
+          let nextBudget = 0;
+          if (typeof explicitValue === 'number') {
+            nextBudget = explicitValue > 0 ? Math.round(explicitValue * 100) / 100 : 0;
+          } else {
+            const parsed = parseFloat(sanitizeDecimalInput(el.budgetInlineInput.value));
+            nextBudget = (!isNaN(parsed) && parsed > 0) ? Math.round(parsed * 100) / 100 : 0;
+          }
+          state.budget = nextBudget;
+          el.budgetInlineEditor.classList.add('hidden');
+          if (document.activeElement === el.budgetInlineInput) {
+            el.budgetInlineInput.blur();
+          }
         }
 
-        state.budget = nextBudget;
         saveState();
-
-        el.budgetInlineEditor.classList.add('hidden');
-        el.deductCapsule.classList.remove('hidden');
+        el.discountControls.classList.remove('hidden');
         el.budgetControls.classList.remove('hidden');
-
-        if (document.activeElement === el.budgetInlineInput) {
-          el.budgetInlineInput.blur();
-        }
         renderSummaryAndBudget();
         syncTopOffset();
       }
@@ -2135,13 +2105,20 @@
           el.grandTotalText.textContent = `$${formatIntMoney(netTotal)}`;
         }
 
-        // Row 2 Left: 折抵 Capsule
-        if (document.activeElement !== el.cartDiscountInput) {
-          el.cartDiscountInput.value = state.cartDiscount > 0 ? String(state.cartDiscount) : '';
+        // Row 2 Left: Discount Pill & External × Clear Button
+        if (state.cartDiscount > 0) {
+          el.discountPillBtn.classList.remove('is-empty');
+          el.discountPillBtn.classList.add('is-discount-active');
+          el.discountLabelText.textContent = `折抵 $${formatPriceDisplay(state.cartDiscount)}`;
+          el.discountClearBtn.classList.remove('hidden');
+        } else {
+          el.discountPillBtn.classList.add('is-empty');
+          el.discountPillBtn.classList.remove('is-discount-active');
+          el.discountLabelText.textContent = '折抵金額';
+          el.discountClearBtn.classList.add('hidden');
         }
-        el.deductCapsule.classList.toggle('active', state.cartDiscount > 0);
 
-        // Row 2 Right: Budget Pill & Progress Bar
+        // Row 2 Right: Budget Pill, Progress Bar & External × Clear Button
         el.budgetFill.classList.remove('warning', 'over');
         el.budgetStatusText.classList.remove('over');
         el.grandTotalText.classList.remove('over-budget');
@@ -2294,15 +2271,65 @@
           el.itemPriceInput,
           el.itemQtyInput,
           el.itemCouponInput,
-          el.cartDiscountInput,
+          el.discountInlineInput,
           el.budgetInlineInput
         ].forEach(enableAutoSelect);
 
-        // Inline Budget Editing Events
+        // Row 2 Left: Discount Pill & Inline Editor
+        el.discountPillBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          resetSingleDeleteConfirm(true);
+          openInlineBarEditor('discount');
+        });
+
+        el.discountClearBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          state.cartDiscount = 0;
+          saveState();
+          renderSummaryAndBudget();
+        });
+
+        el.discountPresetBtns.forEach(btn => {
+          const applyPreset = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const val = Number(btn.dataset.discountPreset);
+            commitAndCloseInlineBarEditor(val);
+          };
+          btn.addEventListener('pointerdown', applyPreset);
+          btn.addEventListener('mousedown', applyPreset);
+        });
+
+        el.discountInlineInput.addEventListener('input', (e) => {
+          const clean = sanitizeDecimalInput(e.target.value);
+          if (e.target.value !== clean) e.target.value = clean;
+        });
+
+        el.discountInlineInput.addEventListener('click', () => {
+          selectAllInInput(el.discountInlineInput);
+        });
+
+        el.discountInlineInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            commitAndCloseInlineBarEditor();
+          } else if (e.key === 'Escape') {
+            e.preventDefault();
+            commitAndCloseInlineBarEditor(state.cartDiscount);
+          }
+        });
+
+        el.discountInlineInput.addEventListener('blur', () => {
+          if (activeBarEditor === 'discount') {
+            commitAndCloseInlineBarEditor();
+          }
+        });
+
+        // Row 2 Right: Budget Pill & Inline Editor
         el.budgetPillBtn.addEventListener('click', (e) => {
           e.stopPropagation();
           resetSingleDeleteConfirm(true);
-          openInlineBudgetEditor();
+          openInlineBarEditor('budget');
         });
 
         el.budgetClearBtn.addEventListener('click', (e) => {
@@ -2317,7 +2344,7 @@
             e.preventDefault();
             e.stopPropagation();
             const val = Number(btn.dataset.budgetPreset);
-            commitAndCloseInlineBudget(val);
+            commitAndCloseInlineBarEditor(val);
           };
           btn.addEventListener('pointerdown', applyPreset);
           btn.addEventListener('mousedown', applyPreset);
@@ -2328,7 +2355,6 @@
           if (e.target.value !== clean) e.target.value = clean;
         });
 
-        // Tapping the budget numeric input again while focused selects all digits
         el.budgetInlineInput.addEventListener('click', () => {
           selectAllInInput(el.budgetInlineInput);
         });
@@ -2336,16 +2362,16 @@
         el.budgetInlineInput.addEventListener('keydown', (e) => {
           if (e.key === 'Enter') {
             e.preventDefault();
-            commitAndCloseInlineBudget();
+            commitAndCloseInlineBarEditor();
           } else if (e.key === 'Escape') {
             e.preventDefault();
-            commitAndCloseInlineBudget(state.budget);
+            commitAndCloseInlineBarEditor(state.budget);
           }
         });
 
         el.budgetInlineInput.addEventListener('blur', () => {
-          if (isEditingBudget) {
-            commitAndCloseInlineBudget();
+          if (activeBarEditor === 'budget') {
+            commitAndCloseInlineBarEditor();
           }
         });
 
@@ -2366,8 +2392,10 @@
           if (!el.inputArea.contains(e.target)) {
             closeAutocomplete();
           }
-          if (isEditingBudget && !el.budgetInlineEditor.contains(e.target)) {
-            commitAndCloseInlineBudget();
+          if (activeBarEditor === 'discount' && !el.discountInlineEditor.contains(e.target)) {
+            commitAndCloseInlineBarEditor();
+          } else if (activeBarEditor === 'budget' && !el.budgetInlineEditor.contains(e.target)) {
+            commitAndCloseInlineBarEditor();
           }
           if (confirmAction === 'checked' && !el.clearCheckedBtn.contains(e.target)) {
             resetInlineConfirm(true);
@@ -2566,27 +2594,6 @@
           } else {
             enterInlineConfirm('all');
           }
-        });
-
-        // Row 2 Cart Discount & × Clear Button
-        el.cartDiscountInput.addEventListener('input', (e) => {
-          const clean = sanitizeDecimalInput(e.target.value);
-          if (e.target.value !== clean) e.target.value = clean;
-          const val = parseFloat(clean);
-          state.cartDiscount = (!isNaN(val) && val > 0) ? Math.round(val * 100) / 100 : 0;
-          saveState();
-          renderSummaryAndBudget();
-        });
-
-        el.cartDiscountInput.addEventListener('blur', () => {
-          el.cartDiscountInput.value = state.cartDiscount > 0 ? String(state.cartDiscount) : '';
-        });
-
-        el.clearCartDiscountBtn.addEventListener('click', () => {
-          state.cartDiscount = 0;
-          el.cartDiscountInput.value = '';
-          saveState();
-          renderSummaryAndBudget();
         });
 
         // Keep content top padding synced with fixed header height
