@@ -95,7 +95,7 @@
       font-size: 15px;
       line-height: 1.4;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     body {
@@ -104,12 +104,14 @@
     }
 
     /* =========================================
-       Sticky Top Two-Row Dashboard (Solid, No Blur)
+       Fixed Top Two-Row Dashboard (Solid, No Blur)
        ========================================= */
     .sticky-top {
-      position: sticky;
+      position: fixed;
       top: 0;
-      z-index: 40;
+      left: 0;
+      right: 0;
+      z-index: 50;
       background-color: var(--bg-page);
     }
 
@@ -939,21 +941,64 @@
       align-items: center;
       gap: 8px;
       min-height: 52px;
+      max-height: 120px;
       background-color: var(--bg-card);
       border: 1px solid var(--border-input);
       border-radius: var(--radius-md);
       padding: 7px 10px;
-      transition: opacity 0.16s, border-color 0.16s, background-color 0.16s;
+      transition: opacity 0.16s, border-color 0.15s, background-color 0.15s;
     }
 
     .item-row.unchecked {
-      opacity: 0.56;
+      opacity: 0.52;
     }
 
     .item-row.editing-active {
       opacity: 1;
       border-color: var(--border-focus);
       box-shadow: 0 0 0 1px var(--primary-bg);
+    }
+
+    /* Batch Delete Dashed Outline Previews */
+    .item-row.delete-preview-checked {
+      border: 1.5px dashed #6F8496;
+      background-color: #F2F6FA;
+      opacity: 1;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .item-row.delete-preview-all {
+      border: 1.5px dashed #C48F8F;
+      background-color: #FAF2F2;
+      opacity: 1;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    /* Single-Item Exit Animation (220ms) */
+    .item-row.removing {
+      pointer-events: none;
+      background-color: #FAF2F2;
+      border-color: #C48F8F;
+      opacity: 0;
+      transform: translateX(10px);
+      max-height: 0;
+      min-height: 0;
+      padding-top: 0;
+      padding-bottom: 0;
+      margin-bottom: -7px;
+      border-width: 0;
+      overflow: hidden;
+      transition:
+        background-color 0.08s ease,
+        border-color 0.08s ease,
+        opacity 0.22s ease,
+        transform 0.22s ease,
+        max-height 0.22s ease,
+        min-height 0.22s ease,
+        padding-top 0.22s ease,
+        padding-bottom 0.22s ease,
+        margin-bottom 0.22s ease,
+        border-width 0.22s ease;
     }
 
     /* Custom 22x22 Checkbox */
@@ -1465,6 +1510,9 @@
          DOM References
          ========================================= */
       const el = {
+        stickyTop: document.querySelector('.sticky-top'),
+        appContainer: document.querySelector('.app-container'),
+
         headerSummary: document.getElementById('headerSummary'),
         headerCountText: document.getElementById('headerCountText'),
         grandTotalText: document.getElementById('grandTotalText'),
@@ -1513,6 +1561,12 @@
       /* =========================================
          Utility Helpers
          ========================================= */
+      function syncTopOffset() {
+        if (!el.stickyTop || !el.appContainer) return;
+        const headerHeight = el.stickyTop.getBoundingClientRect().height;
+        el.appContainer.style.paddingTop = `${Math.ceil(headerHeight) + 12}px`;
+      }
+
       function populateQtySelect() {
         el.itemQtySelect.innerHTML = '';
         for (let i = 1; i <= 20; i++) {
@@ -1749,6 +1803,7 @@
         el.deductCapsule.classList.add('hidden');
         el.budgetControls.classList.add('hidden');
         el.budgetInlineEditor.classList.remove('hidden');
+        syncTopOffset();
 
         // Synchronously focus inside tap handler so iOS Safari opens numeric keyboard immediately
         el.budgetInlineInput.focus();
@@ -1783,6 +1838,7 @@
           el.budgetInlineInput.blur();
         }
         renderSummaryAndBudget();
+        syncTopOffset();
       }
 
       /* =========================================
@@ -1831,6 +1887,7 @@
         confirmTimer = null;
         if (shouldRender && wasActive) {
           renderToolbar();
+          renderList();
         }
       }
 
@@ -1841,6 +1898,7 @@
           resetInlineConfirm(true);
         }, 3000);
         renderToolbar();
+        renderList();
       }
 
       /* =========================================
@@ -1984,13 +2042,13 @@
               '<rect x="1.25" y="1.25" width="13.5" height="13.5" rx="3.2" stroke="#FFFFFF" stroke-width="1.5" fill="rgba(255,255,255,0.18)"/>' +
               '<polyline points="4.2 8.2 6.8 10.8 11.8 5.2" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
             '</svg>' +
-            `<span>${checkedCount}項？</span>`;
+            `<span>${checkedCount}個項目？</span>`;
           el.clearAllBtn.classList.add('hidden-inline');
           el.clearAllBtn.classList.remove('is-confirming');
         } else if (confirmAction === 'all') {
           el.clearAllBtn.classList.remove('hidden-inline');
           el.clearAllBtn.classList.add('is-confirming');
-          el.clearAllBtn.textContent = `刪除全部${totalCount}項？`;
+          el.clearAllBtn.textContent = `刪除全部${totalCount}個項目？`;
           el.clearCheckedBtn.classList.add('hidden-inline');
           el.clearCheckedBtn.classList.remove('is-confirming');
         } else {
@@ -2087,7 +2145,9 @@
           const rowClass = [
             'item-row',
             item.checked ? 'checked' : 'unchecked',
-            item.id === editingId ? 'editing-active' : ''
+            item.id === editingId ? 'editing-active' : '',
+            confirmAction === 'checked' && item.checked ? 'delete-preview-checked' : '',
+            confirmAction === 'all' ? 'delete-preview-all' : ''
           ].filter(Boolean).join(' ');
 
           return `
@@ -2322,15 +2382,19 @@
 
           if (action === 'delete') {
             e.stopPropagation();
+            if (row.classList.contains('removing')) return;
             resetInlineConfirm(false);
             const removedName = item.name;
-            state.items = state.items.filter(i => i.id !== id);
-            if (editingId === id) {
-              resetFormToDefault();
-            }
-            saveState();
-            renderAll();
-            showToast(`已刪除「${removedName}」`);
+            row.classList.add('removing');
+            setTimeout(() => {
+              state.items = state.items.filter(i => i.id !== id);
+              if (editingId === id) {
+                resetFormToDefault();
+              }
+              saveState();
+              renderAll();
+              showToast(`已刪除「${removedName}」`);
+            }, 220);
             return;
           }
 
@@ -2413,6 +2477,8 @@
           saveState();
           renderSummaryAndBudget();
         });
+
+        window.addEventListener('resize', syncTopOffset);
       }
 
       /* =========================================
@@ -2423,6 +2489,7 @@
         loadState();
         bindEvents();
         renderAll();
+        syncTopOffset();
       }
 
       if (document.readyState === 'loading') {
