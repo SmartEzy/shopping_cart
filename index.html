@@ -1984,13 +1984,13 @@
               '<rect x="1.25" y="1.25" width="13.5" height="13.5" rx="3.2" stroke="#FFFFFF" stroke-width="1.5" fill="rgba(255,255,255,0.18)"/>' +
               '<polyline points="4.2 8.2 6.8 10.8 11.8 5.2" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
             '</svg>' +
-            `<span>${checkedCount}個項目？</span>`;
+            `<span>${checkedCount}項？</span>`;
           el.clearAllBtn.classList.add('hidden-inline');
           el.clearAllBtn.classList.remove('is-confirming');
         } else if (confirmAction === 'all') {
           el.clearAllBtn.classList.remove('hidden-inline');
           el.clearAllBtn.classList.add('is-confirming');
-          el.clearAllBtn.textContent = `刪除全部${totalCount}個項目？`;
+          el.clearAllBtn.textContent = `刪除全部${totalCount}項？`;
           el.clearCheckedBtn.classList.add('hidden-inline');
           el.clearCheckedBtn.classList.remove('is-confirming');
         } else {
