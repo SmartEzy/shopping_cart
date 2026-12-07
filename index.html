@@ -27,28 +27,38 @@
       --border-divider: #EAE6DF;
       --border-focus: #8FA5B8;
 
-      /* Primary Misty Blue */
+      /* Primary Misty Blue (Checkboxes, Active Sort) */
       --primary-bg: #C8D6E2;
       --primary-bg-active: #B7C8D7;
       --primary-text: #3A4856;
       --primary-border: #9EB3C4;
+
+      /* Add Button (Soft Light Warm Grey-Brown) */
+      --add-bg: #DDD6CC;
+      --add-bg-active: #CFC7BB;
+      --add-text: #4A4640;
 
       /* Edit Mode Sage Green */
       --edit-bg: #CFE0D5;
       --edit-bg-active: #BED4C6;
       --edit-text: #374B3F;
 
-      /* Danger / Over-Budget Dusty Rose */
+      /* Delete Checked Pill (Very Light Misty Blue -> Deep Misty Blue Confirm) */
+      --checked-del-bg: #E8EFF5;
+      --checked-del-bg-active: #DCE6F0;
+      --checked-del-border: #CFDCE7;
+      --checked-del-text: #4A5E70;
+      --checked-confirm-bg: #6F8496;
+      --checked-confirm-bg-active: #5E7283;
+
+      /* Delete All / Over-Budget Dusty Rose */
       --danger-bg: #F0DFDF;
       --danger-bg-active: #E6CECE;
       --danger-accent: #C48F8F;
       --danger-text: #7E4F4F;
       --danger-border: #DFC4C4;
-
-      /* Confirming Delete State */
-      --confirm-bg: #B57A7A;
-      --confirm-border: #A36868;
-      --confirm-text: #FFFFFF;
+      --danger-confirm-bg: #B57A7A;
+      --danger-confirm-bg-active: #A16868;
 
       /* Warning (>= 80% Budget) */
       --warning-accent: #CEB389;
@@ -61,7 +71,6 @@
       --icon-muted: #6B6965;
 
       --radius-md: 12px;
-      --radius-lg: 16px;
       --control-h: 48px;
     }
 
@@ -93,22 +102,26 @@
     /* =========================================
        Sticky Top Dashboard (Solid, No Blur)
        ========================================= */
-    .app-header {
+    .sticky-top {
       position: sticky;
       top: 0;
       z-index: 40;
       background-color: var(--bg-page);
-      padding: calc(10px + env(safe-area-inset-top)) 0 0;
+    }
+
+    .app-header {
+      background-color: var(--bg-page);
+      padding: calc(10px + env(safe-area-inset-top)) 14px 8px;
     }
 
     .app-header-inner {
       max-width: 560px;
       margin: 0 auto;
+      min-height: 36px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 0 14px 8px;
+      gap: 8px;
     }
 
     .brand-title {
@@ -121,6 +134,7 @@
       color: var(--text-primary);
       letter-spacing: 0.02em;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .brand-logo {
@@ -132,7 +146,7 @@
       display: block;
     }
 
-    /* Budget Controls Container */
+    /* Budget Display Controls */
     .budget-controls {
       display: flex;
       align-items: center;
@@ -140,7 +154,10 @@
       min-width: 0;
     }
 
-    /* Compact Budget Capsule */
+    .budget-controls.hidden {
+      display: none;
+    }
+
     .budget-pill {
       display: flex;
       flex-direction: column;
@@ -260,8 +277,78 @@
       background-color: var(--danger-accent);
     }
 
-    /* Row 2: Full-Width Warm Dark Taupe Summary Bar (Height 48px, 3-Column Centered Grid) */
-    .summary-bar-wrap {
+    /* Inline Budget Editor (4 Quick Capsules + Capsule Numeric Input) */
+    .budget-inline-editor {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .budget-inline-editor.hidden {
+      display: none;
+    }
+
+    .budget-preset-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .budget-preset-pill {
+      height: 32px;
+      padding: 0 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-input);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.14s, border-color 0.14s, color 0.14s;
+    }
+
+    .budget-preset-pill:active {
+      background-color: var(--neutral-bg);
+    }
+
+    .budget-preset-pill.active {
+      background-color: var(--primary-bg);
+      border-color: var(--primary-border);
+      color: var(--primary-text);
+    }
+
+    .budget-inline-input {
+      width: 76px;
+      min-width: 60px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-focus);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      outline: none;
+      flex-shrink: 1;
+    }
+
+    .budget-inline-input::placeholder {
+      color: #B4AFA8;
+      font-weight: 500;
+    }
+
+    /* Row 2: Full-Width Dark Warm-Grey Stats Bar (Height 48px, 3-Column Centered Grid) */
+    .stats-bar {
       width: 100%;
       background-color: #5C5954;
       border-top: 1px solid #4E4B47;
@@ -269,7 +356,7 @@
       padding: 0 14px;
     }
 
-    .summary-bar-inner {
+    .stats-bar-inner {
       max-width: 560px;
       margin: 0 auto;
       height: 48px;
@@ -279,15 +366,15 @@
       gap: 6px;
     }
 
-    /* Left Column: Compact Discount Capsule */
-    .summary-deduct {
+    /* Left Column: Full Capsule-Shaped Deduction Pill */
+    .stats-deduct {
       justify-self: start;
       display: inline-flex;
       align-items: center;
       gap: 4px;
       height: 34px;
-      padding: 0 5px 0 9px;
-      border-radius: 10px;
+      padding: 0 5px 0 11px;
+      border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.25);
       background-color: rgba(255, 255, 255, 0.94);
       color: var(--text-primary);
@@ -297,28 +384,28 @@
       transition: border-color 0.15s, background-color 0.15s;
     }
 
-    .summary-deduct:focus-within {
+    .stats-deduct:focus-within {
       border-color: var(--border-focus);
       background-color: #FFFFFF;
     }
 
-    .summary-deduct.active {
+    .stats-deduct.active {
       background-color: #F5E3E3;
       border-color: var(--danger-border);
       color: var(--danger-text);
     }
 
-    .summary-deduct-label {
+    .stats-deduct-label {
       color: var(--text-secondary);
       font-size: 12px;
       font-weight: 600;
     }
 
-    .summary-deduct.active .summary-deduct-label {
+    .stats-deduct.active .stats-deduct-label {
       color: var(--danger-text);
     }
 
-    .summary-deduct-input {
+    .stats-deduct-input {
       width: 46px;
       border: none;
       background: transparent;
@@ -332,12 +419,12 @@
       padding: 0;
     }
 
-    .summary-deduct-input::placeholder {
+    .stats-deduct-input::placeholder {
       color: #B9B4AD;
       font-weight: 500;
     }
 
-    .summary-deduct-clear {
+    .stats-deduct-clear {
       width: 22px;
       height: 22px;
       border: none;
@@ -355,17 +442,17 @@
       transition: transform 0.12s, background-color 0.14s, color 0.14s;
     }
 
-    .summary-deduct.active .summary-deduct-clear {
+    .stats-deduct.active .stats-deduct-clear {
       background-color: rgba(126, 79, 79, 0.15);
       color: var(--danger-text);
     }
 
-    .summary-deduct-clear:active {
+    .stats-deduct-clear:active {
       transform: scale(0.9);
     }
 
     /* Center Column: Absolute Centered Smart Count */
-    .summary-count {
+    .stats-count {
       justify-self: center;
       text-align: center;
       font-size: 13px;
@@ -376,7 +463,7 @@
     }
 
     /* Right Column: Final Grand Total */
-    .summary-total-val {
+    .stats-total-val {
       justify-self: end;
       text-align: right;
       font-size: 20px;
@@ -387,7 +474,7 @@
       white-space: nowrap;
     }
 
-    .summary-total-val.over-budget {
+    .stats-total-val.over-budget {
       color: #FFD0D0;
     }
 
@@ -593,14 +680,14 @@
       transform: scale(0.98);
     }
 
-    .btn-primary {
+    .btn-add {
       width: 100%;
-      background-color: var(--primary-bg);
-      color: var(--primary-text);
+      background-color: var(--add-bg);
+      color: var(--add-text);
     }
 
-    .btn-primary:active {
-      background-color: var(--primary-bg-active);
+    .btn-add:active {
+      background-color: var(--add-bg-active);
     }
 
     .btn-update {
@@ -625,12 +712,6 @@
 
     .btn-cancel-icon:active {
       background-color: var(--neutral-bg-active);
-    }
-
-    .btn-modal-neutral {
-      flex: 1;
-      background-color: var(--neutral-bg);
-      color: var(--text-primary);
     }
 
     /* History Autocomplete Dropdown */
@@ -780,13 +861,23 @@
     }
 
     .pill-btn.checked-delete-pill {
-      background-color: #E8EFF5;
-      border-color: #CFDCE7;
-      color: #4A5E70;
+      background-color: var(--checked-del-bg);
+      border-color: var(--checked-del-border);
+      color: var(--checked-del-text);
     }
 
     .pill-btn.checked-delete-pill:active:not(:disabled) {
-      background-color: #DCE6F0;
+      background-color: var(--checked-del-bg-active);
+    }
+
+    .pill-btn.checked-delete-pill.is-confirming {
+      background-color: var(--checked-confirm-bg);
+      border-color: var(--checked-confirm-bg-active);
+      color: #FFFFFF;
+    }
+
+    .pill-btn.checked-delete-pill.is-confirming:active:not(:disabled) {
+      background-color: var(--checked-confirm-bg-active);
     }
 
     .pill-btn.danger-pill {
@@ -799,14 +890,14 @@
       background-color: var(--danger-bg-active);
     }
 
-    .pill-btn.is-confirming {
-      background-color: var(--confirm-bg);
-      border-color: var(--confirm-border);
-      color: var(--confirm-text);
+    .pill-btn.danger-pill.is-confirming {
+      background-color: var(--danger-confirm-bg);
+      border-color: var(--danger-confirm-bg-active);
+      color: #FFFFFF;
     }
 
-    .pill-btn.is-confirming:active:not(:disabled) {
-      background-color: var(--confirm-border);
+    .pill-btn.danger-pill.is-confirming:active:not(:disabled) {
+      background-color: var(--danger-confirm-bg-active);
     }
 
     .pill-btn.hidden-inline {
@@ -1024,79 +1115,8 @@
     }
 
     /* =========================================
-       Custom Morandi Budget Modal & Toast
+       Toast Notification
        ========================================= */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background-color: rgba(74, 74, 72, 0.34);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 100;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-      animation: fadeIn 0.14s ease;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 340px;
-      background-color: var(--bg-card);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      box-shadow: 0 12px 32px rgba(74, 74, 72, 0.16);
-      animation: scaleUp 0.15s ease;
-    }
-
-    .modal-title {
-      margin: 0 0 8px;
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .modal-desc {
-      margin: 0 0 14px;
-      font-size: 14px;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-
-    .preset-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 10px 0 14px;
-    }
-
-    .preset-chip {
-      height: 32px;
-      padding: 0 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border-input);
-      background-color: var(--bg-page);
-      color: var(--text-primary);
-      font-size: 13px;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-    }
-
-    .preset-chip:active {
-      background-color: var(--primary-bg);
-      color: var(--primary-text);
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
     .toast {
       position: fixed;
       top: calc(14px + env(safe-area-inset-top));
@@ -1120,18 +1140,38 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
+    /* =========================================
+       Responsive Mobile Safeguards
+       ========================================= */
+    @media (max-width: 480px) {
+      .app-header.budget-editing .brand-title-text {
+        display: none;
+      }
+      .budget-preset-pill {
+        padding: 0 7px;
+        font-size: 11.5px;
+      }
+      .budget-inline-input {
+        width: 68px;
+        padding: 0 8px;
+        font-size: 13.5px;
+      }
     }
 
-    @keyframes scaleUp {
-      from { opacity: 0; transform: scale(0.95); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    /* Compact Mobile Safeguards */
     @media (max-width: 374px) {
+      .budget-preset-group {
+        gap: 3px;
+      }
+      .budget-preset-pill {
+        padding: 0 6px;
+        font-size: 11px;
+      }
+      .budget-inline-input {
+        width: 58px;
+        min-width: 52px;
+        padding: 0 6px;
+        font-size: 13px;
+      }
       .qty-arrow-btn {
         width: 20px;
       }
@@ -1142,17 +1182,17 @@
         padding: 0 7px;
         font-size: 11.5px;
       }
-      .summary-deduct {
-        padding: 0 4px 0 7px;
+      .stats-deduct {
+        padding: 0 4px 0 9px;
       }
-      .summary-deduct-input {
+      .stats-deduct-input {
         width: 38px;
         font-size: 13px;
       }
-      .summary-count {
+      .stats-count {
         font-size: 12px;
       }
-      .summary-total-val {
+      .stats-total-val {
         font-size: 18px;
       }
       .item-subtotal {
@@ -1163,37 +1203,62 @@
   </style>
 </head>
 <body>
-  <!-- Sticky Top Dashboard (Header + Summary Bar) -->
-  <header class="app-header">
-    <!-- Row 1: Brand Logo/Title & Budget Controls -->
-    <div class="app-header-inner">
-      <h1 class="brand-title">
-        <img src="logo.png" alt="購物車" class="brand-logo" onerror="this.style.display='none'">
-        <span>購物車</span>
-      </h1>
-      <div class="budget-controls">
-        <button type="button" id="budgetPillBtn" class="budget-pill is-empty" aria-label="設定採買預算">
-          <div class="budget-pill-top">
-            <span id="budgetLabelText" class="budget-pill-label">設定預算</span>
-            <span id="budgetStatusText" class="budget-pill-status hidden"></span>
-          </div>
-          <div id="budgetTrack" class="budget-track hidden">
-            <div id="budgetFill" class="budget-fill"></div>
-          </div>
-        </button>
-        <button type="button" id="budgetClearBtn" class="budget-clear-btn hidden" aria-label="清除預算" title="清除預算">×</button>
-      </div>
-    </div>
+  <!-- Sticky Top Dashboard (Header + Dark Warm-Grey Stats Bar) -->
+  <div class="sticky-top">
+    <!-- Row 1: Brand Logo/Title & Inline Budget Controls -->
+    <header id="appHeader" class="app-header">
+      <div class="app-header-inner">
+        <h1 class="brand-title">
+          <img src="logo.png" alt="購物車" class="brand-logo" onerror="this.style.display='none'">
+          <span class="brand-title-text">購物車</span>
+        </h1>
 
-    <!-- Row 2: Summary Bar (Discount | Smart Count | Grand Total) -->
-    <div class="summary-bar-wrap" aria-label="總計列">
-      <div class="summary-bar-inner">
-        <div id="summaryDeductWrap" class="summary-deduct">
-          <label for="cartDiscountInput" class="summary-deduct-label">折抵</label>
+        <!-- Normal Budget Display -->
+        <div id="budgetControls" class="budget-controls">
+          <button type="button" id="budgetPillBtn" class="budget-pill is-empty" aria-label="設定採買預算">
+            <div class="budget-pill-top">
+              <span id="budgetLabelText" class="budget-pill-label">設定預算</span>
+              <span id="budgetStatusText" class="budget-pill-status hidden"></span>
+            </div>
+            <div id="budgetTrack" class="budget-track hidden">
+              <div id="budgetFill" class="budget-fill"></div>
+            </div>
+          </button>
+          <button type="button" id="budgetClearBtn" class="budget-clear-btn hidden" aria-label="清除預算" title="清除預算">×</button>
+        </div>
+
+        <!-- Inline Budget Editor (4 Quick Capsules + Capsule Numeric Input) -->
+        <div id="budgetInlineEditor" class="budget-inline-editor hidden" aria-label="快速設定預算">
+          <div class="budget-preset-group">
+            <button type="button" class="budget-preset-pill" data-budget-preset="500">500</button>
+            <button type="button" class="budget-preset-pill" data-budget-preset="1000">1000</button>
+            <button type="button" class="budget-preset-pill" data-budget-preset="2000">2000</button>
+            <button type="button" class="budget-preset-pill" data-budget-preset="3000">3000</button>
+          </div>
+          <input
+            type="text"
+            id="budgetInlineInput"
+            class="budget-inline-input"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            placeholder="預算"
+            autocomplete="off"
+            enterkeyhint="done"
+            aria-label="預算金額"
+          >
+        </div>
+      </div>
+    </header>
+
+    <!-- Row 2: Full-Width Dark Warm-Grey Stats Bar -->
+    <section class="stats-bar" aria-label="總計列">
+      <div class="stats-bar-inner">
+        <div id="statsDeductWrap" class="stats-deduct">
+          <label for="cartDiscountInput" class="stats-deduct-label">折抵</label>
           <input
             type="text"
             id="cartDiscountInput"
-            class="summary-deduct-input"
+            class="stats-deduct-input"
             inputmode="decimal"
             placeholder="0"
             autocomplete="off"
@@ -1202,18 +1267,18 @@
           <button
             type="button"
             id="clearCartDiscountBtn"
-            class="summary-deduct-clear"
+            class="stats-deduct-clear"
             aria-label="清除滿額折抵"
             title="清除滿額折抵"
           >×</button>
         </div>
 
-        <span id="summaryCountText" class="summary-count">已選 0 項</span>
+        <span id="statsCountText" class="stats-count">已選 0 項</span>
 
-        <span id="grandTotalText" class="summary-total-val">$0</span>
+        <span id="grandTotalText" class="stats-total-val">$0</span>
       </div>
-    </div>
-  </header>
+    </section>
+  </div>
 
   <!-- Main 560px Centered Container -->
   <div class="app-container">
@@ -1314,7 +1379,7 @@
 
           <!-- Normal Mode Button -->
           <div id="addActionSlot" class="action-slot">
-            <button type="submit" class="btn btn-primary">＋加入</button>
+            <button type="submit" class="btn btn-add">＋加入</button>
           </div>
 
           <!-- Edit Mode Buttons -->
@@ -1353,33 +1418,6 @@
     <main id="shoppingList" class="shopping-list" aria-live="polite"></main>
   </div>
 
-  <!-- Custom Budget Modal -->
-  <div id="budgetModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="budgetModalTitle">
-    <div class="modal-card">
-      <h2 id="budgetModalTitle" class="modal-title">設定預算</h2>
-      <p class="modal-desc">輸入本次採買預算上限，留空或輸入 0 即可取消限制。</p>
-      <input
-        type="text"
-        id="budgetModalInput"
-        class="field-input field-numeric"
-        inputmode="decimal"
-        placeholder="預算金額"
-        autocomplete="off"
-      >
-      <div class="preset-chips">
-        <button type="button" class="preset-chip" data-budget-preset="500">$500</button>
-        <button type="button" class="preset-chip" data-budget-preset="1000">$1,000</button>
-        <button type="button" class="preset-chip" data-budget-preset="2000">$2,000</button>
-        <button type="button" class="preset-chip" data-budget-preset="3000">$3,000</button>
-        <button type="button" class="preset-chip" data-budget-preset="0">清除預算</button>
-      </div>
-      <div class="modal-actions">
-        <button type="button" id="budgetCancelBtn" class="btn btn-modal-neutral">取消</button>
-        <button type="button" id="budgetSaveBtn" class="btn btn-primary" style="flex: 1;">儲存</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -1414,6 +1452,7 @@
       };
 
       let editingId = null;
+      let isEditingBudget = false;
       let confirmAction = null; // null | 'checked' | 'all'
       let confirmTimer = null;
       let toastTimer = null;
@@ -1422,6 +1461,8 @@
          DOM References
          ========================================= */
       const el = {
+        appHeader: document.getElementById('appHeader'),
+        budgetControls: document.getElementById('budgetControls'),
         budgetPillBtn: document.getElementById('budgetPillBtn'),
         budgetClearBtn: document.getElementById('budgetClearBtn'),
         budgetLabelText: document.getElementById('budgetLabelText'),
@@ -1429,10 +1470,14 @@
         budgetTrack: document.getElementById('budgetTrack'),
         budgetFill: document.getElementById('budgetFill'),
 
-        summaryDeductWrap: document.getElementById('summaryDeductWrap'),
+        budgetInlineEditor: document.getElementById('budgetInlineEditor'),
+        budgetInlineInput: document.getElementById('budgetInlineInput'),
+        budgetPresetBtns: document.querySelectorAll('.budget-preset-pill'),
+
+        statsDeductWrap: document.getElementById('statsDeductWrap'),
         cartDiscountInput: document.getElementById('cartDiscountInput'),
         clearCartDiscountBtn: document.getElementById('clearCartDiscountBtn'),
-        summaryCountText: document.getElementById('summaryCountText'),
+        statsCountText: document.getElementById('statsCountText'),
         grandTotalText: document.getElementById('grandTotalText'),
 
         inputArea: document.getElementById('inputArea'),
@@ -1456,11 +1501,6 @@
         clearCheckedBtn: document.getElementById('clearCheckedBtn'),
         clearAllBtn: document.getElementById('clearAllBtn'),
         shoppingList: document.getElementById('shoppingList'),
-
-        budgetModal: document.getElementById('budgetModal'),
-        budgetModalInput: document.getElementById('budgetModalInput'),
-        budgetCancelBtn: document.getElementById('budgetCancelBtn'),
-        budgetSaveBtn: document.getElementById('budgetSaveBtn'),
 
         toast: document.getElementById('toast')
       };
@@ -1569,35 +1609,39 @@
         }, 1800);
       }
 
+      function selectAllInInput(inputEl) {
+        const len = inputEl.value.length;
+        if (len === 0) return;
+        inputEl.select();
+        try {
+          inputEl.setSelectionRange(0, len);
+        } catch (err) {
+          // Safe fallback
+        }
+      }
+
       /**
        * Reliably selects all text on focus for both iOS Safari and desktop browsers.
        */
       function enableAutoSelect(inputEl) {
         let justFocused = false;
 
-        const selectAll = () => {
+        const doSelect = () => {
           if (document.activeElement !== inputEl) return;
-          const len = inputEl.value.length;
-          if (len === 0) return;
-          inputEl.select();
-          try {
-            inputEl.setSelectionRange(0, len);
-          } catch (err) {
-            // Safe fallback
-          }
+          selectAllInInput(inputEl);
         };
 
         inputEl.addEventListener('focus', () => {
           justFocused = true;
-          selectAll();
-          requestAnimationFrame(selectAll);
-          setTimeout(selectAll, 40);
+          doSelect();
+          requestAnimationFrame(doSelect);
+          setTimeout(doSelect, 40);
         });
 
         const keepSelectionOnRelease = (e) => {
           if (justFocused) {
             e.preventDefault();
-            selectAll();
+            doSelect();
             justFocused = false;
           }
         };
@@ -1634,7 +1678,7 @@
               }))
             : [];
 
-          state.budget = Number(parsed.budget) > 0 ? Number(parsed.budget) : 0;
+          state.budget = Number(parsed.budget) > 0 ? Math.round(Number(parsed.budget)) : 0;
 
           const storedDiscount = parsed.cartDiscount !== undefined
             ? parsed.cartDiscount
@@ -1673,6 +1717,62 @@
           keys.slice(0, 80).forEach(k => { trimmedHistory[k] = state.history[k]; });
           state.history = trimmedHistory;
         }
+      }
+
+      /* =========================================
+         Inline Budget Editor (No Modal, No Toast)
+         ========================================= */
+      function updateBudgetPresetHighlights() {
+        el.budgetPresetBtns.forEach(btn => {
+          const presetVal = Number(btn.dataset.budgetPreset);
+          btn.classList.toggle('active', state.budget > 0 && state.budget === presetVal);
+        });
+      }
+
+      function openInlineBudgetEditor() {
+        if (isEditingBudget) return;
+        isEditingBudget = true;
+
+        el.budgetInlineInput.value = state.budget > 0 ? String(Math.round(state.budget)) : '';
+        updateBudgetPresetHighlights();
+
+        el.appHeader.classList.add('budget-editing');
+        el.budgetControls.classList.add('hidden');
+        el.budgetInlineEditor.classList.remove('hidden');
+
+        // Synchronously focus inside tap handler so iOS Safari opens numeric keypad immediately
+        el.budgetInlineInput.focus();
+        selectAllInInput(el.budgetInlineInput);
+        setTimeout(() => {
+          if (document.activeElement === el.budgetInlineInput) {
+            selectAllInInput(el.budgetInlineInput);
+          }
+        }, 30);
+      }
+
+      function commitAndCloseInlineBudget(explicitValue) {
+        if (!isEditingBudget) return;
+        isEditingBudget = false;
+
+        let nextBudget = 0;
+        if (typeof explicitValue === 'number') {
+          nextBudget = explicitValue > 0 ? Math.round(explicitValue) : 0;
+        } else {
+          const parsed = parseInt(sanitizeIntInput(el.budgetInlineInput.value), 10);
+          nextBudget = (!isNaN(parsed) && parsed > 0) ? parsed : 0;
+        }
+
+        state.budget = nextBudget;
+        saveState();
+
+        el.appHeader.classList.remove('budget-editing');
+        el.budgetInlineEditor.classList.add('hidden');
+        el.budgetControls.classList.remove('hidden');
+
+        if (document.activeElement === el.budgetInlineInput) {
+          el.budgetInlineInput.blur();
+        }
+        renderSummaryAndBudget();
       }
 
       /* =========================================
@@ -1823,7 +1923,6 @@
           });
           saveState();
           resetFormToDefault();
-          showToast(`已加入「${name}」`);
         }
       }
 
@@ -1900,7 +1999,7 @@
         const netTotal = Math.max(0, Math.round(subtotalSum - state.cartDiscount));
 
         // Smart Count: "已選 X 項" or "已選 X 項・共 Y 件"
-        el.summaryCountText.textContent = hasMultiQty
+        el.statsCountText.textContent = hasMultiQty
           ? `已選 ${checkedItems.length} 項・共 ${totalQty} 件`
           : `已選 ${checkedItems.length} 項`;
         el.grandTotalText.textContent = `$${formatIntMoney(netTotal)}`;
@@ -1908,7 +2007,7 @@
         if (document.activeElement !== el.cartDiscountInput) {
           el.cartDiscountInput.value = state.cartDiscount > 0 ? String(state.cartDiscount) : '';
         }
-        el.summaryDeductWrap.classList.toggle('active', state.cartDiscount > 0);
+        el.statsDeductWrap.classList.toggle('active', state.cartDiscount > 0);
 
         // Top Budget Capsule & Progress Bar
         el.budgetFill.classList.remove('warning', 'over');
@@ -2028,19 +2127,6 @@
       }
 
       /* =========================================
-         Custom Budget Modal
-         ========================================= */
-      function openBudgetModal() {
-        el.budgetModalInput.value = state.budget > 0 ? String(state.budget) : '';
-        el.budgetModal.classList.add('open');
-        setTimeout(() => el.budgetModalInput.focus(), 40);
-      }
-
-      function closeBudgetModal() {
-        el.budgetModal.classList.remove('open');
-      }
-
-      /* =========================================
          Event Bindings
          ========================================= */
       function bindEvents() {
@@ -2053,8 +2139,58 @@
           el.itemQtyInput,
           el.itemCouponInput,
           el.cartDiscountInput,
-          el.budgetModalInput
+          el.budgetInlineInput
         ].forEach(enableAutoSelect);
+
+        // Inline Budget Editing Events
+        el.budgetPillBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openInlineBudgetEditor();
+        });
+
+        el.budgetClearBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          state.budget = 0;
+          saveState();
+          renderSummaryAndBudget();
+        });
+
+        el.budgetPresetBtns.forEach(btn => {
+          const applyPreset = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const val = Number(btn.dataset.budgetPreset);
+            commitAndCloseInlineBudget(val);
+          };
+          btn.addEventListener('pointerdown', applyPreset);
+          btn.addEventListener('mousedown', applyPreset);
+        });
+
+        el.budgetInlineInput.addEventListener('input', (e) => {
+          const clean = sanitizeIntInput(e.target.value);
+          if (e.target.value !== clean) e.target.value = clean;
+        });
+
+        // Tapping the budget numeric input again while focused selects all digits
+        el.budgetInlineInput.addEventListener('click', () => {
+          selectAllInInput(el.budgetInlineInput);
+        });
+
+        el.budgetInlineInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            commitAndCloseInlineBudget();
+          } else if (e.key === 'Escape') {
+            e.preventDefault();
+            commitAndCloseInlineBudget(state.budget);
+          }
+        });
+
+        el.budgetInlineInput.addEventListener('blur', () => {
+          if (isEditingBudget) {
+            commitAndCloseInlineBudget();
+          }
+        });
 
         // History Autocomplete
         el.itemNameInput.addEventListener('input', renderAutocomplete);
@@ -2080,7 +2216,7 @@
         });
 
         // Decimal Sanitization
-        [el.itemPriceInput, el.itemCouponInput, el.budgetModalInput].forEach(input => {
+        [el.itemPriceInput, el.itemCouponInput].forEach(input => {
           input.addEventListener('input', (e) => {
             const clean = sanitizeDecimalInput(e.target.value);
             if (e.target.value !== clean) e.target.value = clean;
@@ -2238,7 +2374,7 @@
           }
         });
 
-        // Top Summary Bar Cart Discount & × Clear Button
+        // Top Stats Bar Cart Discount & × Clear Button
         el.cartDiscountInput.addEventListener('input', (e) => {
           const clean = sanitizeDecimalInput(e.target.value);
           if (e.target.value !== clean) e.target.value = clean;
@@ -2257,40 +2393,6 @@
           el.cartDiscountInput.value = '';
           saveState();
           renderSummaryAndBudget();
-        });
-
-        // Budget Modal & One-Click Clear Button (No Toast)
-        el.budgetPillBtn.addEventListener('click', openBudgetModal);
-        el.budgetClearBtn.addEventListener('click', () => {
-          state.budget = 0;
-          saveState();
-          renderSummaryAndBudget();
-        });
-        el.budgetCancelBtn.addEventListener('click', closeBudgetModal);
-        el.budgetModal.addEventListener('click', (e) => {
-          if (e.target === el.budgetModal) closeBudgetModal();
-        });
-
-        el.budgetModal.querySelectorAll('[data-budget-preset]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const val = Number(btn.dataset.budgetPreset);
-            el.budgetModalInput.value = val > 0 ? String(val) : '';
-          });
-        });
-
-        el.budgetSaveBtn.addEventListener('click', () => {
-          const val = parseFloat(sanitizeDecimalInput(el.budgetModalInput.value));
-          state.budget = (!isNaN(val) && val > 0) ? Math.round(val * 100) / 100 : 0;
-          saveState();
-          renderSummaryAndBudget();
-          closeBudgetModal();
-        });
-
-        el.budgetModalInput.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter') {
-            e.preventDefault();
-            el.budgetSaveBtn.click();
-          }
         });
       }
 
